@@ -93,13 +93,52 @@ Parameters:
 - ref string errorMessage - error message to show if check failed
 - MechLabPanel mechlab - link to mechlab
 - MechComponentDef component(for delegate) - validated component
+
 Return Value:
-- bool - can this component can be mounted
+- bool - can this component can be mounted(can be ovveride by later checks)
 _note: game can ignore this value for weapons, it additionaly recheck hardpoins in OnMechLabDrop when result is false and replace weapon if can_
 - ref string errorMessage - warning message, that game show to user when placement canceled.
 
+Order of validation
+1. Standard game validation
+2. Validation for all added external delegates
+3. IValidateAdd.ValidateAdd() 
 
+### Mech Validation
 
+Call whe game need to check if current mech design is valid. 
+Some two ways for do custom check
+
+1. IMechValidate with ValidateMech() will be called when game checks design **and this design has this component attached**
+2. Validator.ValidateMech() and ValidateMechDelegate - register external validator, **will be called at each mech validation**
+
+Parameters
+- Dictionary<MechValidationType, List<string>> errors - list of errors
+- MechValidationLevel validationLevel - level of validation, mechlab use MechValidationLevel.MechLab, so if you do apopriate ValidationAdd checks 
+- MechDef mechDef - mech config to check
+
+How game interpretate results
+
+1. check each MechValidationType category, show icon if error messages exist. 
+2. if total count of critical errors > 0 (red icons) - it dont allow save design and leave mechlab
+3. if there is no critical errors, but other error present(yellow icons) - it show warning, but allow save design and use it in battle
+
+Error categories, they pretty selfexplainatory
+
+Critical errors:
+- MechValidationType.ValidManifest - something wrong with mech descriptor at all. usualy with this kind of error mech cannot be loaded by game
+- MechValidationType.Overweight
+- MechValidationType.WeaponsMissing
+- MechValidationType.InvalidInventorySlots - generic eqipment error
+- MechValidationType.InvalidHardpoints - weapons cannot be placed in this location cose dont have apropeate hardpoint
+- MechValidationType.InvalidJumpjets - wrong number of jumjets
+- MechValidationType.StructureDestroyed - part of mech destroyed and need to be replaced(last 4 error have one "broken" icon)
+
+Warning:
+- MechValidationType.Underweight
+- MechValidationType.StructureDamaged
+- MechValidationType.AmmoMissing
+- MechValidationType.AmmoUnneeded
 
 ## Included interfaces
 
