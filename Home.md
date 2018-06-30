@@ -8,7 +8,12 @@ Loading each type of resource controled by apopriate DataManager.%%DefLoadReques
 
 ## What you need to create own definition
 
-Inherite it from apopriate Custom%%Def class. There is implemented 5 types of custom ressources based on default component types.
+First register your mod assembly to CustomComponents somewhere in Init Method
+```
+CustomComponents.Control.RegisterCustomTypes(Assembly.GetExecutingAssembly())
+```
+
+Second create new type and inherite it from apopriate Custom%%Def class. There is implemented 5 types of custom ressources based on default component types.
 - CustomAmmunitionBoxDef<T> : BattleTech.AmmunitionBoxDef
 - CustomJumpJetDef<T> : BattleTech.JumpJetDef
 - CustomHeatSinkDef<T> : BattleTech.HeatSinkDef
@@ -25,6 +30,7 @@ public class EngineDef : CustomHeatSinkDef<EngineDef>
    public String SomeValue;
 }
 ```
+
 and now you can take HeatSinkTemplate.json from game, add your parameters to main scope and change standard parameters (at least Description.Id) for your needs
 ```
 {
@@ -34,7 +40,7 @@ and now you can take HeatSinkTemplate.json from game, add your parameters to mai
 // rest of heatsink deffinition
 }
 ```
-now you can check if component is Engine and cast it to Engine using standart C# operators **is** and **as**
+you can check if component is Engine and cast it to Engine using standart C# operators **is** and **as**
 ```
 if (componentDef is EngineDef)
 {
@@ -66,9 +72,34 @@ and add color to JSon
 ```
 _note: UIColor is buildin enum with pretty limited set of colors and most of them are unusable, it has element UIColor.Custom, but i dont found how to define custom colors. also it have Half variants (e.g. UIColor.RedHalf) with semitransparent alpha_
 
-## Validators 
+## Validator
+
 based on [CptMoore](https://github.com/CptMoore/MechEngineer) validation. 
-under construction
+
+This class designed to provide support for custom validation checks for components and mechs
+
+### ValidateAdd
+
+This is a way to check if component can be mounted in provided location
+
+There is two ways to do it
+1. IValidateAdd interface. Attach it to your class and ValidateAdd() will be called when game need this check(e.g. when you drop component to location)
+_note: this check called every time when you drop component for each present location include trashcan_
+2. Validator.RegisterAddValidator() and ValidateAddDelegate - register external validator for provided type. delegete will be called when dropped component can be cast to this type(designed for interfaces as the cannot define methods itself)
+
+Parameters:
+- MechLabLocationWidget widget - location where you drop component.
+- bool current_result - result of previous checks
+- ref string errorMessage - error message to show if check failed
+- MechLabPanel mechlab - link to mechlab
+- MechComponentDef component(for delegate) - validated component
+Return Value:
+- bool - can this component can be mounted
+_note: game can ignore this value for weapons, it additionaly recheck hardpoins in OnMechLabDrop when result is false and replace weapon if can_
+- ref string errorMessage - warning message, that game show to user when placement canceled.
+
+
+
 
 ## Included interfaces
 
