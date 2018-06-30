@@ -25,13 +25,13 @@ public class EngineDef : CustomHeatSinkDef<MyComponentDef>
    public String SomeValue;
 }
 ```
-and now you can take HeatSinkTemplate.json from game and add your parameters to main scope and change standart parameters (at least Description.Id) for your need
+and now you can take HeatSinkTemplate.json from game and add your parameters to main scope and change standard parameters (at least Description.Id) for your need
 ```
 {
 "CustomType" : "Engine",
 "EngineRating" : 200,
 "SomeValue" : "Custom String",
-// standart heatsink deffinition
+// rest of heatsink deffinition
 }
 ```
 now you can check if component is Engine and cast it to Engine using standart C# operators **is** and **as**
