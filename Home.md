@@ -19,13 +19,13 @@ add CustomAttribute with unique name for type
 add any fields/properties to class
 ```
 [Custom("Engine")]
-public class EngineDef : CustomHeatSinkDef<MyComponentDef>
+public class EngineDef : CustomHeatSinkDef<EngineDef>
 {
    public int EngineRating {get;set;}
    public String SomeValue;
 }
 ```
-and now you can take HeatSinkTemplate.json from game and add your parameters to main scope and change standard parameters (at least Description.Id) for your need
+and now you can take HeatSinkTemplate.json from game, add your parameters to main scope and change standard parameters (at least Description.Id) for your needs
 ```
 {
 "CustomType" : "Engine",
