@@ -72,11 +72,11 @@ under construction
 
 ## Included interfaces
 
-# ICustomColor
+### ICustomColor
 
 Allow to change color of component
 
-# IWeightLimit
+### IWeightLimit
 
 Limit usage of component to Mech tonnage and filter it in mechlab like JumpJets
 
