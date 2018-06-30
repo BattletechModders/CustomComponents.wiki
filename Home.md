@@ -70,6 +70,16 @@ _note: UIColor is buildin enum with pretty limited set of colors and most of the
 
 under construction
 
+## Included interfaces
+
+# ICustomColor
+
+Allow to change color of component
+
+# IWeightLimit
+
+Limit usage of component to Mech tonnage and filter it in mechlab like JumpJets
+
 ## Expand to other resource type
 
 under construction
