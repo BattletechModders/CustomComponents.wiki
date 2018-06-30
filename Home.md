@@ -64,5 +64,5 @@ and add color to JSon
 ```
 "Color" : "Orange"
 ```
-_note: UIColor is buildin enum with pretty limited set of colors, it has element UIColor.Custom, but i dont found how to define custom colors_
+_note: UIColor is buildin enum with pretty limited set of colors and most of them are unusable, it has element UIColor.Custom, but i dont found how to define custom colors. also it have Half variants (e.g. UIColor.RedHalf) with semitransparent alpha_
 
