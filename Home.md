@@ -44,7 +44,7 @@ if (componentDef is EngineDef)
 ```
 ## Generalization
 
-You can create and implement interfaces to create some general component behaviour. For example build-in IColorComponent interface, that change color of component in component list or mech equipment
+You can create and implement interfaces to create some general component behaviour. For example provided with library IColorComponent interface, that change color of component in component list or mech equipment
 ```
     interface IColorComponent
     {
