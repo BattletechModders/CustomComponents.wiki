@@ -2,7 +2,7 @@
 
 This interface implement categories logic for you custom components. It have two main property:
 
-- string Category - Category name
+- string CategoryID - Category name
 - string Tag - Sub Category(if empty - component def id will be used)
 
 To control how Category work you need CategoryDescriptor for it. You can add it by code using CustomComponents.Control.AddCategory() or add it to Setting sections of mod.json. 
@@ -11,7 +11,7 @@ To control how Category work you need CategoryDescriptor for it. You can add it 
 
 Current implemented parameters are(default values describe default behviour for item - no restriction):
 
-* string Name; - same as Category parameter on ComponentDef(IComponent.Category)
+* string Name; - same as Category parameter on ComponentDef(IComponent.CategoryID)
 * string displayName; - this string will be shown in error messages, if empty Name will be used.
 * int MaxEquiped = -1; - maximum of items of same category on mech, if <= 0 - ignored
 * int MaxEquipedPerLocation = -1; - maximum items of same category per location
@@ -55,7 +55,7 @@ We will use provided with `CustomComponents.CategoryCustomHeatSinkDef` class. It
 ```
 {
 	"CustomType" : "CategoryHeatSink",
-	"Category" : "HeatSink",
+	"CategoryID" : "HeatSink",
 	"Tag" : "IS-Single",
 ... rest of definition ...
 }
@@ -64,7 +64,7 @@ We will use provided with `CustomComponents.CategoryCustomHeatSinkDef` class. It
 ```
 {
 	"CustomType" : "CategoryHeatSink",
-	"Category" : "HeatSink",
+	"CategoryID" : "HeatSink",
 	"Tag" : "IS-Double",
 ... rest of definition ...
 }
