@@ -75,7 +75,7 @@ _note: for testing purposes also remove "component_type_lostek" from "ComponentT
 
 ## Error Messages. 
 
-Error Messages can be changed using same CategoryDescriptor class. Current values
+Error Messages can be changed using same CategoryDescriptor class. Default values
 
 ### Warning dislpayed when you adding item on mech
 
