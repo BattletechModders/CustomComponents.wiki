@@ -38,7 +38,7 @@ Just check if this componentDef/Ref have T-type custom.
 Check if this componentDef/Ref have T-type custom and return it in out component parameter.
 
 ## [[Intefaces]]
-Interfaces exists to implement event handling. Most of them described in own article, there i just notice a 
+Interfaces used to implement event handling. Most of them described in own article, there i just notice a 
 
 ### IAfterLoad
 - void OnLoaded();
