@@ -7,3 +7,33 @@
 4. Register your Custom classes to loader using `CustomComponents.Registry.RegisterSimpleCustomComponents(Assembly.GetExecutingAssembly())`
 
 ## Creating new CustomComponent
+
+Custom Component must be inherited from SimpleCustomComponent class and have CustomComponent attribute with string, which be used for define its name in Custom section. Each field or propery can be loaded from json. To force ignore value use [fastJSON.JsonIgnore] attribute. If field skipped in Json it will have its default value
+```
+    [CustomComponent("Example")]
+    public class ExampleComponent : SimpleCustomComponent
+    {
+        public string String1; 
+        private int Value1;
+        public float Value2 {get;set;}
+        [JsonIgnore]
+        public string DontLoadMe;
+    }
+```
+will turn into
+"Example" : { "String1" : "some text", "Value1" : 10, "Value2" : 0.4, "DontLoadMe" : "will be ignored, so DontLoadMe after load is empty string" }
+
+## Get Access to component
+We implement Unity way to access components - call GetComponent<T>() on ComponentDef or ComponentRef and it will give you null or component of this type or his child (i.e. if you create `class Example2 : ExampleComponent` GetComponent<ExampleComponent> return first Example2 or ExampleComponent it found). This done using C# Extentions. 
+
+*Main differnece beetwin ComponentRef.GetComponent() and ComponentDef.GetComponent() that MechComponentRef populate its Def value only when game really need it and GetComponent() force to do this. In same cases(for example mechlab workorders after load game) ComponentRef will be empty cose in this time it dont requere values from MechComponentDef and this lead to wrong null result for ComponentDef.GetComponent();*
+
+### T GetComponent<T>()
+Return T or null
+### IEnumerable<T> GetComponents<T>() 
+Return enumarable sequence of T. Used mostly for event with [[Interfaces]]
+### bool Is<T>()
+Just check if this componentDef/Ref have T-type custom. 
+### bool Is<T>(out T component)
+Check if this componentDef/Ref have T-type custom and return it in out component parameter.
+
