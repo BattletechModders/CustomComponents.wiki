@@ -64,6 +64,7 @@ open mod.json of CustomComponents and add to `"Categories" : []` next definition
 }
 ```
 5. Add and edit advanced heatsink
+```
 {
   "Custom" : {
     "Category" : { "CategoryID" : "HeatSink", "Tag" : "Single" }
