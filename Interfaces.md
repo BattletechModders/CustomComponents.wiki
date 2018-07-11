@@ -1,5 +1,5 @@
 # About
-Interfaces used in CustomComponents to handle events or implement other common logic
+Interfaces used in CustomComponents to handle events or implement other common logic. All event called only when affected item with this custom component(i.e. mechvalidate called if mech have this item equiped)
 
 ## IAfterLoad
 - void OnLoaded();
@@ -28,4 +28,16 @@ Called when item grabbed, can be used to do something after item is removed from
 - `MechLabPanel mechLab` - mechlab
 - `MechLabLocationWidget widget` - location from where item was grabbed
 
+## IMechLabFilter
+- `bool CheckFilter(MechLabPanel panel)`
 
+Implement MechLab inventory filtering (postfix patch to MechLabInventoryWidget.ApplyFiltering). used for example by TonnageAllowed/TonnageLimited. Return false if item must be hided. Returning true not force item to appear - it can be hided by other filters - customcomponents or game default ones. 
+
+## IMechValidate
+- `void ValidateMech(Dictionary<MechValidationType, List<string>> errors, MechValidationLevel validationLevel, MechDef mechDef)`
+
+Called when game validate mech. List of error messages storred in errors Dictionary by [[MechValidationType]]. critical error prevent from save mech design and leave mechlab. If called from mechlab have validationLevel == MechValidationLevel.MechLab. Also mechlab show icon for each category end message with errors/warnings when you try save design. In other case small warning or error icon will be shown on mechbay based on errors.
+
+- `bool ValidateMechCanBeFielded(MechDef mechDef)`
+
+"Quick" check before mech can be used in battle. called on deploy window and if return false prevent mech to be selected. 
