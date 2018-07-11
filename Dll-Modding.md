@@ -24,7 +24,7 @@ will turn into
 "Example" : { "String1" : "some text", "Value1" : 10, "Value2" : 0.4, "DontLoadMe" : "will be ignored, so DontLoadMe after load is empty string" }
 
 ## Get Access to component
-We implement Unity way to access components - call GetComponent<T>() on ComponentDef or ComponentRef and it will give you null or component of this type or his child (i.e. if you create `class Example2 : ExampleComponent` GetComponent<ExampleComponent> return first Example2 or ExampleComponent it found). This done using C# Extentions. 
+We implement Unity way to access components - call GetComponent<T>() on ComponentDef or ComponentRef and it will give you null or component of this type or his child (i.e. if you create `class Example2 : ExampleComponent` `GetComponent<ExampleComponent>` return first Example2 or ExampleComponent it found, but `GetComponent<Example2>` will return only Example2). This done using C# Extentions. 
 
 *Main differnece beetwin ComponentRef.GetComponent() and ComponentDef.GetComponent() that MechComponentRef populate its Def value only when game really need it and GetComponent() force to do this. In same cases(for example mechlab workorders after load game) ComponentRef will be empty cose in this time it dont requere values from MechComponentDef and this lead to wrong null result for ComponentDef.GetComponent();*
 
