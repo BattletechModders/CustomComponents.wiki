@@ -3,7 +3,42 @@
 ## Color (ColorComponent)
 Change color of component in inventoty and salvage list, on mech. 
 ### Example
-"Color" : { "Color" : "Red"; }
+`"Color" : { "Color" : "Red"; }`
 ### Parameters
 - Color - [[UIColor]] 
+
+## TonnageAllowed
+Limit Component usage to given tonnage. Also hide from inventory list in mechlab when mech have wrong tonnage like JumpJets do
+### Example
+`"TonnageAllowed" : { "Tonnage" : 50 }`
+
+## TonnageLimit(TonnageLimited)
+Limit Component usage to given tonnage range. Also hide from inventory list in mechlab when mech have wrong tonnage like JumpJets do
+### Example
+`"TonnageLimit" : { "Min" : 30, "Max" : 50 }`
+
+## [[Category]]
+Complex theme, so it have own article
+
+## Defaults
+Defaults - components that controloed by other components. Player cannot add or remove they manualy, buy, sell or salvage(they not appear on this list basicly). All next components use defaults as part of own logic. Usualy they DarkGrey color on mech, but you can ovveride this using ColorComponent(default color for upgrades "Upgrade"). Main idea - they can be created or destroyed any time.
+**Attention: Default must be same base type as main component - Weapon, AmmunitionBox, JumpJet, HeatSink or Upgrade**
+
+## Flags 
+List of string values, that can stored and checked like ComponentTags. Some of them predefined and describe component behaviour, but you can add any value to implement own
+### Example
+`"Flags" : { "flags" : ["default"] }`
+### Predefined values
+- "hide" - item filtered from mechlab inventory list(but appear in storage and shop inventory)
+- "autorepair" - item repair iteself instead removing when you press "repair all" or "replace part" in mechlab
+- "no_remove" - item cannot be removed from mech inventory by player, but it will removed with "Strip Equip" or "Replace Part" if auto repair not set
+- "no_salvage" - item cannot be salvaged
+- "default" - implement all 4 flags and item also destroyed iteself when moved to inventory and left on mech when stripped(but will be removed if main component removed)
+
+## Replace(AutoReplace)
+Item replaced with default when removed, include remove by user, strip, remove broken by repair. Reverse replacement can be done by [[Category]]. For example Leg Actuators - it must be on mech, it can be upgraded(i.e. replaced) with current Leg Actuators with bonuses but when this bonus actuator removed default must be placed. 
+### Example
+`"Replace" : { "ReplaceID" : "<id of default component>"}`
+
+*note: currently supported only replace with defaults, replace with "normal" items from inventory not supported*
 
