@@ -29,4 +29,4 @@ Add components to it
 [[Predefined Components]]
 
 ### For Dll modding
-[[Adding and handling own Components]]
+[[Adding and handling own Components|Dll modding]]
