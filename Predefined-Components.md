@@ -40,5 +40,16 @@ Item replaced with default when removed, include remove by user, strip, remove b
 ### Example
 `"Replace" : { "ReplaceID" : "<id of default component>"}`
 
-*note: currently supported only replace with defaults, replace with "normal" items from inventory not supported*
+*note: currently supported only replace with defaults, posibility to replace with "normal" items from inventory investigated*
 
+##Linked(AutoLinked)
+Item have "appendixes" which must be added or removed with it. For example - XL-Engine have parts in side torso. 
+### Examlpe
+```
+"Linked" : {
+  "Links" : [ 
+    { "ApendixID" : "Gear_Engine_XL_Left", "Location" : "LeftTorso" },
+    { "ApendixID" : "Gear_Engine_XL_Right", "Location" : "RightTorso" }
+  ]
+}
+```
