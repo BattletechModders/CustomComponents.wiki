@@ -42,7 +42,7 @@ Item replaced with default when removed, include remove by user, strip, remove b
 
 *note: currently supported only replace with defaults, posibility to replace with "normal" items from inventory investigated*
 
-##Linked(AutoLinked)
+## Linked(AutoLinked)
 Item have "appendixes" which must be added or removed with it. For example - XL-Engine have parts in side torso. 
 ### Examlpe
 ```
