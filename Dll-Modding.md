@@ -37,3 +37,14 @@ Just check if this componentDef/Ref have T-type custom.
 ### bool Is<T>(out T component)
 Check if this componentDef/Ref have T-type custom and return it in out component parameter.
 
+## [[Intefaces]]
+Interfaces exists to implement event handling. Most of them described in own article, there i just notice a 
+
+### IAfterLoad
+- void OnLoaded();
+
+Called after component Loaded, so any initialization logic can be put here
+
+
+
+
