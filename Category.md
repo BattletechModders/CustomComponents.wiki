@@ -1,23 +1,28 @@
-# ICategories 
+# About
 
-This interface implement categories logic for you custom components. It have two main property:
-
-- string CategoryID - Category name
-- string Tag - Sub Category(if empty - component def id will be used)
+This component implement categories logic for you custom components. 
+### Example
+`"Category" : { "CategoryID" : "MyCategory", "Tag" : "sometag" }
+### Parameters
+- CategoryID - Category name
+- Tag - Sub Category(if empty - component def id will be used) for mixing check
 
 To control how Category work you need CategoryDescriptor for it. You can add it by code using CustomComponents.Control.AddCategory() or add it to Setting sections of mod.json. 
 
 ## CategoryDescriptor
+Control Category behaviour, each CategoryID need CategoryDescriptor for work, if descriptor not present - default one will be created with default behaviour(same as default game item)
 
-Current implemented parameters are(default values describe default behviour for item - no restriction):
+Descriptor can be added by code Using CustomComponent.AddCategory() or with json using mod.json for cc in section "Categories" : [];
 
-* string Name; - same as Category parameter on ComponentDef(IComponent.CategoryID)
+Current implemented parameters are:
+
+* string Name; - same as CategoryID parameter on component
 * string displayName; - this string will be shown in error messages, if empty Name will be used.
 * int MaxEquiped = -1; - maximum of items of same category on mech, if <= 0 - ignored
 * int MaxEquipedPerLocation = -1; - maximum items of same category per location
 * int MinEquiped = 0; - minimum items of this category in mech. if not enought - mech design cannot be saved and mech cannot be used in battle
-* bool AllowMixTags = true; - allow mix different tagged(ICategory.Tag) items of same category on mech.
-* bool AutoReplace = false; - auto replace item os same category by droping it on mech when maximum reached(if MaxEquip or MaxEquipPerLocation set). like weapon when hardpoint filled
+* bool AllowMixTags = true; - allow mix different tagged(Category.Tag) items of same category on mech.
+* bool AutoReplace = false; - auto replace item os same category by droping it on mech when maximum reached(if MaxEquip or MaxEquipPerLocation set). like weapon when all hardpoint used
 
 ## Example of Usage
 
@@ -36,8 +41,6 @@ open mod.json of CustomComponents and add to `"Categories" : []` next definition
 
 ### Add heatsink Definitions
 
-We will use provided with `CustomComponents.CategoryCustomHeatSinkDef` class. It Have CustomType tag "CategoryHeatSink". 
-
 1. Inside your mod folder create some folder, for example "data/heatsink"
 2. Add to mod.json  of your mod
 ```
@@ -49,29 +52,46 @@ We will use provided with `CustomComponents.CategoryCustomHeatSinkDef` class. It
   }
 ]	
 ```
-3. Copy `Gear_HeatSink_Generic_Standard.json` and `Gear_HeatSink_Generic_Double.json` from game StreamingAssets/data/heatsink to created on first step folder
+3. Copy `Gear_HeatSink_Generic_Standard.json` and `Gear_HeatSink_Generic_Double.json` from game StreamingAssets/data/heatsink to created on first step folder. Also copy `Gear_HeatSink_Generic_Standard.json` to `Gear_HeatSink_Generic_Advanced.json` for making Heat Sink +
 
 4. Add to standard heatsink
 ```
 {
-	"CustomType" : "CategoryHeatSink",
-	"CategoryID" : "HeatSink",
-	"Tag" : "IS-Single",
-... rest of definition ...
+  "Custom" : {
+    "Category" : { "CategoryID" : "HeatSink", "Tag" : "Single" }
+  }, 
+... left rest of definition as is ...
 }
 ```
-5. Add to double
+5. Add and edit advanced heatsink
+{
+  "Custom" : {
+    "Category" : { "CategoryID" : "HeatSink", "Tag" : "Single" }
+  }, 
+  "DissipationCapacity" : 4, //real value of heat sink bonus
+  "Description" : { 
+    "Id" : "Gear_HeatSink_Generic_Advanced",
+  ... edit description as you want ...
+  },
+  "BonusValueA" : "- 4 Heat / Turn", //just a text for bonus
+  ... rest of definition ...
+}
+```
+6. Add to double
 ```
 {
-	"CustomType" : "CategoryHeatSink",
-	"CategoryID" : "HeatSink",
-	"Tag" : "IS-Double",
+  "Custom" : {
+    "Category" : { "CategoryID" : "HeatSink", "Tag" : "Double" }
+  }, 
 ... rest of definition ...
 }
 ```
 _note: for testing purposes also remove "component_type_lostek" from "ComponentTags", so it will appear in scrimish mechlab and you can check how it work without complete half of storyline_
 
 ...and done.
+
+now you have 3 heat sinks HeatSink, HeatSink+, Double HeatSink.  HS and HS+ can be equiped same time as both count as single while HS and DHS or HS+ and DHS not 
+
 
 ## Error Messages. 
 
