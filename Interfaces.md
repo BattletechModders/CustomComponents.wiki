@@ -41,3 +41,19 @@ Called when game validate mech. List of error messages storred in errors Diction
 - `bool ValidateMechCanBeFielded(MechDef mechDef)`
 
 "Quick" check before mech can be used in battle. called on deploy window and if return false prevent mech to be selected. 
+
+## IOnInstalled
+- void OnInstalled(WorkOrderEntry_InstallComponent order, SimGameState state, MechDef mech);
+
+Called when installation/remove(in game terms it is same, just for Remove DesiredLocation == None) order done. used to add/remove defaults with given item
+
+
+## IReplaceValidateDrop
+called on Replace stage - check if can do replacement of item and return replacement candidate
+## IDefaultValidateDrop
+called on Adjuct stage - add/remove defaults with replacemnt/added item
+## IPostValidateDrop
+called on Check stage - check if after all this we have valid mech. no additional changes allowed here. 
+
+Called by [[Validator]] during validation of adding item on mech. 
+ 
