@@ -9,7 +9,7 @@ Called after component Loaded, so any initialization logic can be put here
 ## IOnItemGrab
 - `bool OnItemGrab(IMechLabDraggableItem item, MechLabPanel mechLab, out string error)`
 
-Called when user try to grab item which have this component from Mech inventory (prefix patch to MechLabLocationWidget.OnItemGrab). used for example by Default items to cancel grab.
+Called when user try to grab item which have this component from Mech inventory (prefix patch to MechLabLocationWidget.OnItemGrab) or item trying to remove with strip/remove destroyed. used for example by Default items to cancel remove.
 
 ### Parameters
 - `IMechLabDraggableItem item` - MechLabItemSlotElement containing this item
@@ -21,7 +21,7 @@ Called when user try to grab item which have this component from Mech inventory 
 ## IOnItemGrabbed
 - `void OnItemGrabbed(IMechLabDraggableItem item, MechLabPanel mechLab, MechLabLocationWidget widget)`
 
-Called when item grabbed, can be used to do something after item is removed from mech(postfix patch to MechLabLocationWidget.OnItemGrab). for example AutoLinked used this to remove linked parts.
+Called when item grabbed, can be used to do something after item is removed from mech(postfix patch to MechLabLocationWidget.OnItemGrab and MechLabLocationWidget.StripEquipment/RepairAll/StripDestroyedComponents). for example AutoLinked used this to remove linked parts.
 
 ### Parameters
 - `IMechLabDraggableItem item` - MechLabItemSlotElement containing this item
