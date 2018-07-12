@@ -26,7 +26,7 @@ Quick validation to check if this item can be installed. Include game-defaults c
 In this stage validators check if it can add item and do replace if required. Default hardpoints check(try to replace first weapon if all hardpoints ocuped or return error if no hardpoints of this type) moved here. You can add validators using 
 - ReplaceValidateDropDelegate with Validator.RegisterDropValidator(replace: *your delegate*)
 - IReplaceValidateDrop - interface. 
-### Paramters
+### Parameters
 - `MechLabItemSlotElement drop_item` - dropped item
 - `LocationHelper location` - location to drop
 - `ref MechLabItemSlotElement current_replace` - link to found replace. if not null - replace found by other validator and you can recheck or change it. 
@@ -53,10 +53,14 @@ You can add validators using
 - PostValidateDropDelegate with Validator.RegisterDropValidator(post: *your delegate*) - called for each item dropped
 - IPostValidateDrop interface. called if dropped(not replaced!) item have custom component with this interface
 
-### Paramaters
+### Parameters
 - `MechLabItemSlotElement drop_item` - dropped item, mostly for error messages
 - `MechDef mech` - mech under edit
 - `List<InvItem> new_inventory` - new inventory list, InvItem - simple structure, which contain MechComponentRef and its new location. As changes dont applied now MechComponentRef.MountedLocation contain current item location(None if this newly added item)
 - `List<IChange> changes` - list of all changes
 ### Return value
 - `string return value` - String.Empty if validation passed, Error message for user if not
+
+## 5. Apply changes. 
+
+Simple do all planned actions one by one. 
