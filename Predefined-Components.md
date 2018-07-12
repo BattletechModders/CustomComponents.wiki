@@ -3,9 +3,9 @@
 ## Color (ColorComponent)
 Change color of component in inventoty and salvage list, on mech. 
 ### Example
-`"Color" : { "Color" : "Red"; }`
+`"Color" : { "UIColor" : "Red"; }`
 ### Parameters
-- Color - [[UIColor]] 
+- UIColor - [[UIColor]] 
 
 ## TonnageAllowed
 Limit Component usage to given tonnage. Also hide from inventory list in mechlab when mech have wrong tonnage like JumpJets do
@@ -21,7 +21,7 @@ Limit Component usage to given tonnage range. Also hide from inventory list in m
 Complex theme, so it have own article
 
 ## Defaults
-Defaults - components that controloed by other components. Player cannot add or remove they manualy, buy, sell or salvage(they not appear on this list basicly). All next components use defaults as part of own logic. Usualy they DarkGrey color on mech, but you can ovveride this using ColorComponent(default color for upgrades "Upgrade"). Main idea - they can be created or destroyed any time.
+[[Defaults|Default]] - components that controloed by other components. Player cannot add or remove they manualy, buy, sell or salvage(they not appear on this list basicly). All next components use defaults as part of own logic. Usualy they DarkGrey color on mech, but you can ovveride this using ColorComponent(default color for upgrades "Upgrade"). Main idea - they can be created or destroyed any time.
 **Attention: Default must be same base type as main component - Weapon, AmmunitionBox, JumpJet, HeatSink or Upgrade**
 
 ## Flags 
