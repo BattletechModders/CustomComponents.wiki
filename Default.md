@@ -6,12 +6,15 @@ Defaults - components that controloed by other components. Player cannot add or 
 
 Static helper class used for interaction with default components.
 
-### `bool IsDefault(this MechComponentDef cdef)`
-### `bool IsDefault(this MechComponentRef cref)`
+### Extentions
+- `bool IsDefault(this MechComponentDef cdef)`
+- `bool IsDefault(this MechComponentRef cref)`
+
 Return true if component is default.
 
-### `RemoveInventory(string defaultID, MechDef mech, ChassisLocations location, ComponentType type)`
+- `RemoveInventory(string defaultID, MechDef mech, ChassisLocations location, ComponentType type)`
+
 Remove default with given id from mech inventory. Use it in [[IOnInstalled|Interfaces#ioninstalled]] to remove component from mech
 
-### `AddInventory(string defaultID, MechDef mech, ChassisLocations location, ComponentType type, SimGameState state)`
-
+- `AddInventory(string defaultID, MechDef mech, ChassisLocations location, ComponentType type, SimGameState state)`
+Create and add valid Default Component to mech inventory. Use it in [[IOnInstalled|Interfaces#ioninstalled]]
