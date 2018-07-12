@@ -16,7 +16,7 @@ Add components to it
 ```
 {
 "Custom" : {
-  "Color" : { "Color" : "Red" },
+  "Color" : { "UIColor" : "Red" },
   "Category" : {
      "CategoryID" : "HeatSink",
      "Tag" : "Single"
