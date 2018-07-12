@@ -30,5 +30,7 @@ Add components to it
 
 ### For Dll modding
 [[Adding and handling own Components|Dll modding]]
+
 [[Interfaces]]
+
 [[Drop item process]]
