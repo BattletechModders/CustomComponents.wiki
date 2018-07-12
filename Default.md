@@ -17,4 +17,18 @@ Return true if component is default.
 Remove default with given id from mech inventory. Use it in [[IOnInstalled|Interfaces#ioninstalled]] to remove component from mech
 
 - `AddInventory(string defaultID, MechDef mech, ChassisLocations location, ComponentType type, SimGameState state)`
+
 Create and add valid Default Component to mech inventory. Use it in [[IOnInstalled|Interfaces#ioninstalled]]
+
+- `CreateSlot(string id, ComponentType type, MechLabPanel mechLab)`
+
+Create and return valid MechLabItemSlotElement to use for mechlab. Designed for adding element with AddChange in drop sequience.
+
+- `AddMechLab(string id, ComponentType type, MechLabHelper mechLab, ChassisLocations location)`
+
+Create and add Default component with given id to target location in mechlab. dont use in item drop sequence
+
+- `RemoveMechLab(string id, ComponentType type, MechLabHelper mechLab, ChassisLocations location)`
+
+Remove default component from target location in mechlab. dont use in item drop sequence
+
