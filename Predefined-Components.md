@@ -38,7 +38,7 @@ List of string values, that can stored and checked like ComponentTags. Some of t
 ## Replace(AutoReplace)
 Item replaced with default when removed, include remove by user, strip, remove broken by repair. Reverse replacement can be done by [[Category]]. For example Leg Actuators - it must be on mech, it can be upgraded(i.e. replaced) with current Leg Actuators with bonuses but when this bonus actuator removed default must be placed. 
 ### Example
-`"Replace" : { "ReplaceID" : "<id of default component>"}`
+`"Replace" : { "ComponentDefId" : "<id of default component>"}`
 
 *note: currently supported only replace with defaults, posibility to replace with "normal" items from inventory investigated*
 
@@ -48,8 +48,12 @@ Item have "appendixes" which must be added or removed with it. For example - XL-
 ```
 "Linked" : {
   "Links" : [ 
-    { "ApendixID" : "Gear_Engine_XL_Left", "Location" : "LeftTorso" },
-    { "ApendixID" : "Gear_Engine_XL_Right", "Location" : "RightTorso" }
+    { "ComponentDefId" : "Gear_Engine_XL_Left", "Location" : "LeftTorso" },
+    { "ComponentDefId" : "Gear_Engine_XL_Right", "Location" : "RightTorso" }
   ]
 }
 ```
+
+*note1: appendixes must be [[Default]]*
+
+*note2: appendixes must be some base type as main item, i.e. Upgrade or Weapon*
