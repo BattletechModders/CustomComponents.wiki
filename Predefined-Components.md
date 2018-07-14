@@ -34,6 +34,8 @@ List of string values, that can stored and checked like ComponentTags. Some of t
 - "no_remove" - item cannot be removed from mech inventory by player, but it will removed with "Strip Equip" or "Replace Part" if auto repair not set
 - "no_salvage" - item cannot be salvaged
 - "default" - implement all 4 flags and item also destroyed iteself when moved to inventory and left on mech when stripped(but will be removed if main component removed)
+- "not_broken" - if component is damaged or destroyed - mech cannot be fielded
+- "not_destroyed" - if component is destroyed - mech cannot be fielded
 
 ## Replace(AutoReplace)
 Item replaced with default when removed, include remove by user, strip, remove broken by repair. Reverse replacement can be done by [[Category]]. For example Leg Actuators - it must be on mech, it can be upgraded(i.e. replaced) with current Leg Actuators with bonuses but when this bonus actuator removed default must be placed. 
