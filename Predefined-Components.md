@@ -18,9 +18,9 @@ Limit Component usage to given tonnage range. Also hide from inventory list in m
 `"TonnageLimit" : { "Min" : 30, "Max" : 50 }`
 
 ## Sorter
-Try to put item in given position when(and only when) installed. If you have gaps in order or few items with same order - order can be wrong
+Try to put item in given position when(and only when) installed. If you have gaps in order or few items with same order - order can be wrong. Values less then 0 will be ignored. If value more then current count of component in location - item will be put in end of list as usual
 ### Example 
-`"Sorter" : { "Order" : 0 }` - always pu item on top of installed components
+`"Sorter" : { "Order" : 0 }` - always put item on top of installed components
 
 ## [[Category]]
 Complex theme, so it have own article
