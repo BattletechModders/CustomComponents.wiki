@@ -33,6 +33,13 @@ Complex theme, so it have own article
 List of string values, that can stored and checked like ComponentTags. Some of them predefined and describe component behaviour, but you can add any value to implement own
 ### Example
 `"Flags" : { "flags" : ["default"] }`
+```
+"Flags" : {
+  "flags" : ["invalid"],
+  "ErrorInvalid" : "Something wrong with {0}, remove it"
+}
+```
+
 ### Predefined values
 - "hide" - item filtered from mechlab inventory list(but appear in storage and shop inventory)
 - "autorepair" - item repair iteself instead removing when you press "repair all" or "replace part" in mechlab
@@ -41,6 +48,14 @@ List of string values, that can stored and checked like ComponentTags. Some of t
 - "default" - implement all 4 flags and item also destroyed iteself when moved to inventory and left on mech when stripped(but will be removed if main component removed)
 - "not_broken" - if component is damaged or destroyed - mech cannot be fielded
 - "not_destroyed" - if component is destroyed - mech cannot be fielded
+- "invalid" - invalidate mech when equiped. for safe removing items from mod
+### Error Messages
+- `ErrorCannotRemove = "Cannot remove vital component"` - Message for "default" and "no_remove" items when player try to grab it
+- `ErrorItemBroken =  "{0} is damaged, repair it"` - Message for "not_broken"
+- `ErrorItemDestroyed = "{0} is destroyed, replace it"` - Message for "not_destroyed"
+- `ErrorInvalid = "{0} is placeholder, remove it"` - Message for "invalid"
+
+All Messages can use `{0}` parameter for item name(include ErrorCannotRemove)
 
 ## Replace(AutoReplace)
 Item replaced with default when removed, include remove by user, strip, remove broken by repair. Reverse replacement can be done by [[Category]]. For example Leg Actuators - it must be on mech, it can be upgraded(i.e. replaced) with current Leg Actuators with bonuses but when this bonus actuator removed default must be placed. 
