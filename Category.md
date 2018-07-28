@@ -19,6 +19,7 @@ Current implemented parameters are:
 * string Name; - same as CategoryID parameter on component
 * string displayName; - this string will be shown in error messages, if empty Name will be used.
 * int MaxEquiped = -1; - maximum of items of same category on mech, if <= 0 - ignored
+* bool ReplaceAnyLocation = false; - only work with MaxEquiped > 0 and AutoReplace == true, allow replace item at any location, not only same location where item installing. 
 * int MaxEquipedPerLocation = -1; - maximum items of same category per location
 * int MinEquiped = 0; - minimum items of this category in mech. if not enought - mech design cannot be saved and mech cannot be used in battle
 * bool AllowMixTags = true; - allow mix different tagged(Category.Tag) items of same category on mech.
