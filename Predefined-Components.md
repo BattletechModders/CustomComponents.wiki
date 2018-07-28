@@ -22,6 +22,26 @@ Try to put item in given position when(and only when) installed. If you have gap
 ### Example 
 `"Sorter" : { "Order" : 0 }` - always put item on top of installed components
 
+## RequieredID
+Invalidate Mech if given item not installed. Ignored if parameter empty. 
+
+### Parameters
+`ComponentDefId` - Required component
+`ErrorMessage` - Optional, Error message to show. Default is `"{base component name} missed requred components"`
+### Example
+`"RequredID" : { "ComponentDefId" : "Gear_HeatSink_Generic_Standard"}`
+
+
+## RequieredCategory
+Invalidate Mech if item from given category not installed. Ignored if parameter empty. 
+
+### Parameters
+`CategoryID` - Required category
+`ErrorMessage` - Optional, Error message to show. Default is `"{component name} requiere {category.displayName} installed"`
+
+### Example
+`"RequredCategory" : { "CategoryID" : "HeatSink"}`
+
 ## [[Category]]
 Complex theme, so it have own article
 
