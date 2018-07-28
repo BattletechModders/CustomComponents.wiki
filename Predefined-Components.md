@@ -79,6 +79,10 @@ All Messages can use `{0}` parameter for item name(include ErrorCannotRemove)
 
 ## Replace(AutoReplace)
 Item replaced with default when removed, include remove by user, strip, remove broken by repair. Reverse replacement can be done by [[Category]]. For example Leg Actuators - it must be on mech, it can be upgraded(i.e. replaced) with current Leg Actuators with bonuses but when this bonus actuator removed default must be placed. 
+### Parameters 
+- `ComponentDefId` - id of component for replace
+- `Location` - optional, location where to add replace, if not set - current location used.
+
 ### Example
 `"Replace" : { "ComponentDefId" : "<id of default component>"}`
 
