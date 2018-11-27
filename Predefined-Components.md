@@ -22,37 +22,6 @@ Try to put item in given position when(and only when) installed. If you have gap
 ### Example 
 `"Sorter" : { "Order" : 0 }` - always put item on top of installed components
 
-## RequiredID
-Invalidate Mech if given item not installed. Ignored if parameter empty. 
-
-### Parameters
-`ComponentDefId` - Required components
-`ErrorMessage` - Optional, Error message to show. Default is `"{base component name} missed requred components"`
-### Example
-`"RequiredID" : { "ComponentDefId" : ["Gear_HeatSink_Generic_Standard", "Gear_HeatSink_Generic_Double"] }`
-
-
-## RequiredCategory
-Invalidate Mech if item from given category not installed. Ignored if parameter empty. 
-
-### Parameters
-`CategoryID` - Required category
-`ErrorMessage` - Optional, Error message to show. Default is `"{component name} requiere {category.displayName} installed"`
-
-### Example
-`"RequiredCategory" : { "CategoryID" : "HeatSink"}`
-
-## RequiredCategories
-Invalidate Mech if item from at least one of given categories not installed. Ignored if parameter empty. 
-
-### Parameters
-`Categories` - List of required category
-`ErrorMessage` - Optional, Error message to show. Default is `"{component name} requiere {category.displayName} installed"`
-
-### Example
-`"RequiredCategories" : { "Categories" : ["HeatSink", "HeatBank"] }`
-
-
 ## [[Category]]
 Complex theme, so it have own article
 
