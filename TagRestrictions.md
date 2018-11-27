@@ -13,7 +13,7 @@ each TR have this options
     public class TagRestrictions
     {
         public string Tag; // custom tag
-        public string[] RequiredTags; // tags, which require present in mech fittiing or mech itself of fit will be invalidated
+        public string[] RequiredTags; // tags, which require to be present in modules or chasis or fit will be invalidated
         public string[] IncompatibleTags; // tags, which invalidate fit if present
     }
 ```
