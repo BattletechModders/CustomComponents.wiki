@@ -24,7 +24,6 @@ Current implemented parameters are:
 * int MinEquiped = 0; - minimum items of this category in mech. if not enought - mech design cannot be saved and mech cannot be used in battle
 * bool AllowMixTags = true; - allow mix different tagged(Category.Tag) items of same category on mech.
 * bool AutoReplace = false; - auto replace item os same category by droping it on mech when maximum reached(if MaxEquip or MaxEquipPerLocation set). like weapon when all hardpoint used
-* string[] Forbidden = null; - items from this category cannot be equiped with items of listed categories
 
 ## Example of Usage
 
