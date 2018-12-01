@@ -1,11 +1,33 @@
 # List of Predefined components to use
 
-## Color (ColorComponent)
+## RGBColor (ColorComponent)
+Change color of component in inventoty and salvage list, on mech. 
+### Example
+`"RGBColor" : { "Color" : "red"; }`
+
+`"RGBColor" : { "Color" : "#A00000"; }`
+### Parameters
+- Color - [[HTML|https://htmlcolorcodes.com/]]-coded color
+
+## Color (RGBColorComponent)
 Change color of component in inventoty and salvage list, on mech. 
 ### Example
 `"Color" : { "UIColor" : "Red"; }`
 ### Parameters
 - UIColor - [[UIColor]] 
+
+## ColorTag (TagColorComponent)
+Change color of component in inventoty and salvage list, on mech based on preset color
+### Example
+`"ColorTag " : { "Tag" : "SRM"; }`
+### Parameters
+- Tag - predefined color tag. To define colortags use "ColorTags" section in mod.json at CustomComponent folder, for examlpe
+```
+"ColorTags" : [
+  { "Tag" : "SRM", "Color" : "purple" },
+  { "Tag" : "othertag", "Color" : "#800080" },
+]
+```
 
 ## TonnageAllowed
 Limit Component usage to given tonnage. Also hide from inventory list in mechlab when mech have wrong tonnage like JumpJets do
