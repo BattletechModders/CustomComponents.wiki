@@ -30,6 +30,8 @@ This change time of all install work orders
 ## Parameters
 
 `"OmniTechFlag" = "cc_omnitech"` - flag for omnitech chassis
-`"OmniTechCostBySize" = false` - calculate install time by size of module. formula is `Size / 2 * base_cost`.  
+
+`"OmniTechCostBySize" = false` - calculate install time by size of module. formula is `Size / 2 * base_cost`. 
+ 
 `"OmniTechInstallCost" = 1` - base install cose in tech points
 
