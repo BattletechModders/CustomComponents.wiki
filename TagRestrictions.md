@@ -10,12 +10,10 @@ TR settings located in main settings file - CustomComponents/settings.json. unde
 ```
 each TR have this options
 ```
-    public class TagRestrictions
-    {
-        public string Tag; // custom tag
-        public string[] RequiredTags; // tags, which require to be present in modules or chasis or fit will be invalidated
-        public string[] IncompatibleTags; // tags, which invalidate fit if present
-    }
+public string Tag; // custom tag
+public string[] RequiredTags; // tags, which require all to be present in modules or chasis or fit will be invalidated
+public string[] RequiredAnyTags; // tags which require at least one to be present
+public string[] IncompatibleTags; // tags, which invalidate fit if present
 ```
 
 ## Examples
