@@ -2,7 +2,7 @@
 
 This component implement categories logic for you custom components. 
 ### Example
-`"Category" : { "CategoryID" : "MyCategory", "Tag" : "sometag" }
+`"Category" : { "CategoryID" : "MyCategory", "Tag" : "sometag" }`
 ```
 "Category" : [
   { "CategoryID" : "MyCategory1" },
