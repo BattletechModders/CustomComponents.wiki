@@ -1,6 +1,6 @@
 # List of Predefined components to use
 
-## RGBColor (ColorComponent)
+## RGBColor (RGBColorComponent)
 Change color of component in inventoty and salvage list, on mech. 
 ### Example
 `"RGBColor" : { "Color" : "red"; }`
@@ -9,7 +9,7 @@ Change color of component in inventoty and salvage list, on mech.
 ### Parameters
 - Color - [[HTML|https://htmlcolorcodes.com/]]-coded color
 
-## Color (RGBColorComponent)
+## Color (ColorComponent)
 Change color of component in inventoty and salvage list, on mech. 
 ### Example
 `"Color" : { "UIColor" : "Red"; }`
