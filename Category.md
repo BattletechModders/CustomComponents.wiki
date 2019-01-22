@@ -3,6 +3,12 @@
 This component implement categories logic for you custom components. 
 ### Example
 `"Category" : { "CategoryID" : "MyCategory", "Tag" : "sometag" }
+```
+"Category" : [
+  { "CategoryID" : "MyCategory1" },
+  { "CategoryID" : "MyCategory2" },
+]
+```
 ### Parameters
 - CategoryID - Category name
 - Tag - Sub Category(if empty - component def id will be used) for mixing check
@@ -24,6 +30,7 @@ Current implemented parameters are:
 * int MinEquiped = 0; - minimum items of this category in mech. if not enought - mech design cannot be saved and mech cannot be used in battle
 * bool AllowMixTags = true; - allow mix different tagged(Category.Tag) items of same category on mech.
 * bool AutoReplace = false; - auto replace item os same category by droping it on mech when maximum reached(if MaxEquip or MaxEquipPerLocation set). like weapon when all hardpoint used
+* bool AddCategoryToDescription = true; - add category display name to item tooltip
 
 ## Example of Usage
 
