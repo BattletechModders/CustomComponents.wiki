@@ -50,5 +50,40 @@ Interfaces used to implement event handling. Most of them described in own artic
 Called after component Loaded, so any initialization logic can be put here
 
 
+## CustomComponentAttribute
+Attribute to mark your class as custom component
 
+### Basic usage 
+```
+[CustomComponent("MyComponent")]
+public class MyComponent : SimpleCustomComponent { }
+```
+Mark class as simple custom component - only one of this time allowed on object
+
+### Additional Options
+```
+[CustomComponent("MyComponent", true)]
+public class MyComponent : SimpleCustomComponent { }
+```
+Mark class as multicomponent, allow few instances of component exist on object. In object json it will look like
+```
+{
+ "Custom" : {
+  "MyComponent" : [
+    { //options// },
+    { //options// },
+    ...
+  ]
+ }
+}
+//rest of json
+}
+```
+Standart single item definition `"MyComponent" : { //options// }` will work too
+
+```
+[CustomComponent("MyComponent", group: "GroupName")]
+public class MyComponent : SimpleCustomComponent { }
+```
+Mark component as member of a group. Components of same group replace each other even having different types. Can be used when you need components with different options, that have same functionality and only one can be present on object. For example - Color Components from [[Predefined Components]]
 
