@@ -36,6 +36,10 @@ Return enumarable sequence of T. Used mostly for event with [[Interfaces]]
 Just check if this componentDef/Ref have T-type custom. 
 ### bool Is<T>(out T component)
 Check if this componentDef/Ref have T-type custom and return it in out component parameter.
+### bool IsCategory(string categoryid)
+Just check if this componentDef/Ref have [[Category]] with given CategoryID. 
+### bool IsCategory(string categoryid, out Category component)
+Check if this componentDef/Ref have [[Category]] with given CategoryID and return it in out component parameter.
 
 ## [[Interfaces]]
 Interfaces used to implement event handling. Most of them described in own article, there i just notice this one, cose it included to cclight 
