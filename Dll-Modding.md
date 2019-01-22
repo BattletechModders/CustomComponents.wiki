@@ -75,7 +75,6 @@ Mark class as multicomponent, allow few instances of component exist on object. 
     ...
   ]
  }
-}
 //rest of json
 }
 ```
