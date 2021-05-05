@@ -43,9 +43,7 @@ this completle override all other settings for unit type(i.e. tags will be ignor
 
 and UnitTypeAdd custom which add unit types to existing list(from UnitType custom or tags)
 ```
-```
 "Custom" : {
   "UnitTypeAdd" : [ "SpecialMech" ]
 }
-```
 ```
