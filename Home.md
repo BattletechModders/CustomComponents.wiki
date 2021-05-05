@@ -41,7 +41,9 @@ Add components to it
 
 [[Value and List Components]]
 
-[[Categories and Defaults]]
+[[Unit Types]]
+
+[[Categories and Defaults 2]]
 
 ### For Json only modding
 
