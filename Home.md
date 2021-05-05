@@ -43,7 +43,7 @@ Add components to it
 
 ### For Json only modding
 
-[[Predefined Components]]
+[[Predefined Components | Predefined Components 2]]
 
 [[Hardpoints]]
 
