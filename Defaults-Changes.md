@@ -153,9 +153,12 @@ This settings set limits to
 ```
 </details>
 This define 
+
 * 1 TestGear_Default_1slot in CT,RT,LT for light mech
 * 3 TestGear_Default_1slot in RT,LT for all other mech
+
 Cose medium/heavy Mech have only 2 avaliable slots in each sidetorso for defaults - they receive only first 2 of this defaults in each of torso parts. while Assault will get all 3 of them. Actually Light mech dont need independent record too his "unique" ct slot can be placed in main list too, but will used only if mech able to equip it, i.e. only on LighMech
+
 <details>
 <summary>another variant for same category</summary>
 
@@ -175,8 +178,10 @@ Cose medium/heavy Mech have only 2 avaliable slots in each sidetorso for default
 ```
 </details>
 This define 
+
 * TestGear_Default_3slot, TestGear_Default_2slot, TestGear_Default_1slot items in RT, LT (this is items with weight 3,2,1 - one big slot that consume all 3 or 2 avaliable slots) 
 * TestGear_Default_1slot in CT
+
 so when mech have 3 free slots in side torso(assault with no items installed) it will ocupied with single 3 slot item TestGear_Default_3slot
 
 when mech have 2 free slots in side torso(assault with one item installed or heavy/medium mech) it will occupied by single 2 slot item TestGear_Default_2slot
