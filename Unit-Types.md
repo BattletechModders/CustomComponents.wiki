@@ -40,3 +40,12 @@ Also UnitType can be defined in ChassisDef using UnitType custom
 }
 ```
 this completle override all other settings for unit type(i.e. tags will be ignored)
+
+and UnitTypeAdd custom which add unit types to existing list(from UnitType custom or tags)
+```
+```
+"Custom" : {
+  "UnitTypeAdd" : [ "SpecialMech" ]
+}
+```
+```
