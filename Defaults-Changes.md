@@ -157,7 +157,7 @@ This define
 * 1 TestGear_Default_1slot in CT,RT,LT for light mech
 * 3 TestGear_Default_1slot in RT,LT for all other mech
 
-Cose medium/heavy Mech have only 2 avaliable slots in each sidetorso for defaults - they receive only first 2 of this defaults in each of torso parts. while Assault will get all 3 of them. Actually Light mech dont need independent record too his "unique" ct slot can be placed in main list too, but will used only if mech able to equip it, i.e. only on LighMech
+Cose medium/heavy Mech have only 2 avaliable slots in each sidetorso for defaults - they receive only first 2 of this defaults in each of torso parts. while Assault will get all 3 of them. Actually Light mech dont need independent record - his "unique" ct slot can be placed in main list too, but will used only if mech able to equip it, i.e. only on LighMech. But for optimisation reasons (mod logic check full defaults list each time when need to adjust defaults) it can be moved to separate definition, so less items to check for *each* mech (3 vs 7 for lights and 6 vs 7 for others) 
 
 <details>
 <summary>another variant for same category</summary>
@@ -191,5 +191,57 @@ and when have mech have only 1 free slot - it will be occupied by TestGear_Defau
 also lights will receive their slot in ct too 
 
 ### Converting to new Defaults
+
+Main problem there - Define right unit types. Old tagged defaults should go into UnitTypes while Untagged defaults should go in Defaults directly
+
+As example i take current RogueTech settings for Armor. They ditributed over different files in "RoguetechCore/defaults" folder. Also big problem - i cannot even say priority of tags. for example. what armor receive Clan LAM? standart(c) or alluminium lam? what if we need some separete Alluminium(C) for clan Lam?
+<details>
+<summary>Old settings</summary>
+
+```json
+{ "Tag": "ClanMech", "CategoryID": "Armor", "Type": "Upgrade", "DefID": "emod_armorslots_clstandard", "Location": "CenterTorso" },
+{ "Tag": "IndustrialMech", "CategoryID": "Armor", "Type": "Upgrade", "DefID": "default_armor_industrial", "Location": "CenterTorso", "AddIfNotPresent": true },
+{ "Tag": "Primitive", "CategoryID": "Armor", "Type": "Upgrade", "DefID": "Gear_armorslots_Primitive", "Location": "CenterTorso", "AddIfNotPresent": true },
+{ "Tag": "LandAirMech", "CategoryID": "Armor", "Type": "Upgrade", "DefID": "LAM_Aluminium_Default", "Location": "CenterTorso", "AddIfNotPresent": true },
+{ "CategoryID" : "Armor", "Type" : "Upgrade", "DefID" : "emod_armorslots_standard", "Location" : "CenterTorso" },
+```
+</details>
+
+we have tags ClanMech, IndustrialMech, Primitive, LandAirMech. lets define UnitTypes for them first
+<details>
+<summary>UnitTypes</summary>
+
+order dont pay any effect there
+```json
+UnitTypes" : [
+   { "Name" : "ClanMech", "RequiredTags" : [ "ClanMech", "unit_mech" ] },
+   { "Name" : "ClanLandAirMech", "RequiredTags" : [ "ClanMech", "LandAirMech", "unit_mech" ] },
+   { "Name" : "IndustrialMech", "RequiredTags" : [ "IndustrialMech", "unit_mech" ] },
+   { "Name" : "PrimitiveMech", "RequiredTags" : [ "Primitive", "unit_mech" ] },
+   { "Name" : "LandAirMech", "RequiredTags" : [ "LandAirMech", "unit_mech" ] },
+]
+```
+</details>
+
+at last defaults file for armor where lam have priority over clan
+
+<details>
+<summary>Defaults</summary>
+
+```json
+{
+  "CategoryID" : "Armor",
+  "Defaults" : [ { "Location" : "CenterTorso", "DefID" : "emod_armorslots_standard", "Type" : "Upgrade" } ],
+  "UnitTypes" : [
+     { "Location" : "LandAirMech", "DefID" : "LAM_Aluminium_Default", "Type" : "Upgrade" },
+     { "Location" : "ClanMech", "DefID" : "emod_armorslots_clstandard", "Type" : "Upgrade" },
+     { "Location" : "IndustrialMech", "DefID" : "default_armor_industrial", "Type" : "Upgrade" },
+     { "Location" : "PrimitiveMech", "DefID" : "Gear_armorslots_Primitive", "Type" : "Upgrade" },
+  ]
+}
+```
+</details>
+
+
 ### Weapon Defaults
 ### Multi Defaults
