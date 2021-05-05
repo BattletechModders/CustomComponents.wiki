@@ -242,6 +242,7 @@ at last defaults file for armor where lam have priority over clan
 ```
 </details>
 
+And if you need separate armor for clan lam - you can insert ClanLandAirMech record before LandAirMech
 
 ### Weapon Defaults
 ### Multi Defaults
