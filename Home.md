@@ -43,7 +43,7 @@ Add components to it
 
 [[Unit Types]]
 
-[[Categories and Defaults 2]]
+[[Categories and Defaults| Categories and Defaults changes]]
 
 ### For Json only modding
 
