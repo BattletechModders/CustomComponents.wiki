@@ -50,8 +50,8 @@ Add components to it
 [[Categories and Defaults]]
 
 ### For Dll modding
-[[Adding and handling own Components|Dll modding]]
+[[Adding and handling own Components|Dll modding 2]]
 
-[[Interfaces]]
+[[Interfaces|Interfaces 2]]
 
-[[Drop item process]]
+[[InventoryOperations]]
