@@ -233,10 +233,10 @@ at last defaults file for armor where lam have priority over clan
   "CategoryID" : "Armor",
   "Defaults" : [ { "Location" : "CenterTorso", "DefID" : "emod_armorslots_standard", "Type" : "Upgrade" } ],
   "UnitTypes" : [
-     { "UnitType" : "LandAirMech", "Defaults" : [ { "Location" : "CenterTorso", "DefID" : "LAM_Aluminium_Default", "Type" : "Upgrade" }],
-     { "UnitType" : "ClanMech", "Defaults" : [ { "Location" : "CenterTorso", "DefID" : "emod_armorslots_clstandard", "Type" : "Upgrade" }],
-     { "UnitType" : "IndustrialMech", "Defaults" : [ { "Location" : "CenterTorso", "DefID" : "default_armor_industrial", "Type" : "Upgrade" }],
-     { "UnitType" : "PrimitiveMech", "Defaults" : [ { "Location" : "CenterTorso", "DefID" : "Gear_armorslots_Primitive", "Type" : "Upgrade" }],
+     { "UnitType" : "LandAirMech", "Defaults" : [ { "Location" : "CenterTorso", "DefID" : "LAM_Aluminium_Default", "Type" : "Upgrade" } ] },
+     { "UnitType" : "ClanMech", "Defaults" : [ { "Location" : "CenterTorso", "DefID" : "emod_armorslots_clstandard", "Type" : "Upgrade" } ] },
+     { "UnitType" : "IndustrialMech", "Defaults" : [ { "Location" : "CenterTorso", "DefID" : "default_armor_industrial", "Type" : "Upgrade" } ] },
+     { "UnitType" : "PrimitiveMech", "Defaults" : [ { "Location" : "CenterTorso", "DefID" : "Gear_armorslots_Primitive", "Type" : "Upgrade" } ] }
   ]
 }
 ```
