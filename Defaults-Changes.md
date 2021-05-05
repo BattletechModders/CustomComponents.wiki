@@ -1,0 +1,84 @@
+
+# Defaults
+Defaults is special component, that preinstalled on mech and cannot be removed but in difference from FixedComponents in vanila it can be replaced with same category modules. Also can be used as sort of placehoder for component or for some other utilitary needs. For example [[Linked]] customcomponent use defaults as own parts in other locations. Default components cannot be removed, installed directly, or obtained from salvage/shop/mech disassemble. Also they autorepaired for free(but cost of this repair can be part of repair main components). 
+
+To set component as default you need use [[Flags]] Custom
+```
+"Flags" : [ "default" ]
+```
+Also for placeholder that should be replaced with actual item (for example armor slot placeholder) you can also use flag "invalid"
+```
+"Flags" : [ "default", "invalid" ]
+```
+
+## Main Changes
+Main change from cc 1.0
+* defaults now strictly tied to category and used only if category have set limits
+* declaration may contain any ammount of defaults in any location, mech get only defaults that can fit(for example quad mech have 4 legs while normal mech 2 so defaults for leg actuator can contain all 4 actuators for any mech but only 2 in legs will be used for normal mech, while 2 in arms will be ignored cose cannot be installed there)
+* which set of defaults mech receive depend of it unit type or mech
+* defaults can have now several categories(this only depend on mech)
+
+## Default apply order
+
+Defaults will be used in order
+1. Any MultiCategory Default that fit
+2. First exists default declaration in
+2.1. Defaults from Chassis
+2.2. Defaults from CategoryDefaults.UnitTypes
+2.3. Defaults from CategoryDefaults.Defaults
+
+if you dont want use any defults for mech/unittype declare empty list of defaults for it
+
+## Defaults Declarations
+```
+{
+  "CategoryID" : "<Category>",
+  "Defaults" : [ // this defaults will be used for any mech that dont fit in any declared unittype or dont have personal set of defaults
+    { "Location" : "<Location>", "DefID" : "<Default item ID>", "Type" : "<ComponentType>" }
+    ...
+  ],
+  "UnitTypes" : [ //Declarations for specific unit type
+     {
+       "UnitType" : "<Some unit type>",
+       "Defaults" : [ <list of defaults there> ] 
+     },
+     ...
+  ]
+}
+```
+
+## ChassisDefaults
+
+This ChassisDef custom used to set personal defaults for mech. Any Category that not in this list will be taken from Defaults declarations from unittypes. If you want remove all defaults for category - use record with this "CategoryID" and empty "Defaults" list
+```
+"ChassisDefaults" : [
+   {
+      "CategoryID" : "<category>",
+      "Defaults" : [ <list of defaults there> ] 
+   },
+   ...
+]
+```
+
+## MultiCategoryDefaults
+
+This ChassiDef custom allow set multicategory defaults for Mech. It not affect single category defaults for it. You can set few defaults with diferent set of overlaping categories - all be used in order in list when can fit. For example look into chassisdef_atlas_AS7-D_CCT.json declaration in test files - it declare one triple category custom and three double category custom(for single category defaults from defaults/defaults_test.json will be used) which on replace of single category with actual item replace other two with one double category default. while chassisdef_warhammer_WHM-7A_CCT.json, which dont have double category defaults put 2 single category on its place.
+```
+"Custom" : {
+		"MultiDefaults" : [
+			{
+				"Location" : "<Locatiom>",
+				"DefID" : "<Item ID>",
+				"ComponentType" : "<ComponentType>",
+				"Categories" : [ "Category1", "Category2", ... ]
+			},
+                        ...
+		]
+},
+```
+
+## Examples
+### New Defaults
+### Converting to new Defaults
+### Weapon Defaults
+### Multi Defaults
