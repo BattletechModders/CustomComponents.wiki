@@ -60,7 +60,7 @@ if null - message from Settings.Message will be used. to details check [[Error M
 * `string ValidateMixed` - Validation message for mixed tags;
 
 ## Example for Leg Actuator
-```
+```json
 {
 			"Name" : "LegActuatorUpper",
 			"DisplayName" : "Upper Leg Actuator",
@@ -71,7 +71,7 @@ if null - message from Settings.Message will be used. to details check [[Error M
 			],
 			"DefaultCustoms" : {
 				"Sorter" : 0,
-				"AllowedLocations" : { "Tag" : "LegActuator" }		
+				"AllowedLocations" : "LegActuator" 
 			},
 			"UnitLimits" : [
 				{
@@ -91,4 +91,87 @@ if null - message from Settings.Message will be used. to details check [[Error M
 				}
 			]
 		}
+```
+## Example of Conversation from old
+### engine core
+Armor
+```json
+old 
+        {
+            "Name" : "Armor",
+            "DisplayName" : "Armor",
+            "MaxEquiped" : 1,
+            "MinEquiped" : 1,
+            "AutoReplace" : true,
+            "DefaultCustoms" : {
+                "InventorySorter" : {
+                    "SortKey" : "CzOrder0"
+                },
+                "Color" : {
+                    "UIColor" : "ArmorDamaged"
+                },
+                "Sorter" : {
+                    "Order" : 0
+                }
+            }
+        },
+new 
+        {
+            "Name" : "Armor",
+            "displayName" : "Armor",
+            "DefaultCustoms" : {
+                "InventorySorter" : "CzOrder0",
+                "Color" : "ArmorDamaged",
+                "Sorter" : 0
+            },
+            "BaseLimits" : [
+                { "Location" : "All", "Min" : 1, "Max" : 1 }
+            ]
+        },
+```
+LegUpperActuator
+```json
+old
+         {
+            "Name" : "LegUpperActuator",
+            "DisplayName" : "Upper Leg Actuator",
+            "MaxEquipedPerLocation" : 1,
+            "MinEquiped" : 2,
+            "AutoReplace" : true,
+            "DefaultCustoms" : {
+                "InventorySorter" : {
+                    "SortKey" : "ActuatorLeg1"
+                },
+                "Sorter" : {
+                    "Order" : 1
+                },
+                "CriticalEffects" : {
+                    "OnDestroyedEffectIDs" : ["CriticalEffect-LegUpperActuatorDestroyed-{location}"]
+                },
+		"TRGBColor" : { "Color" : "#DEFF00" },
+		"ComponentExplosion": {
+                    "StabilityDamage": 10
+                }
+            }
+        },
+new
+         {
+            "Name" : "LegUpperActuator",
+            "displayName" : "Upper Leg Actuator",
+            "DefaultCustoms" : {
+                "InventorySorter" :  "ActuatorLeg1",
+                "Sorter" : 1,
+                "CriticalEffects" : {
+                    "OnDestroyedEffectIDs" : ["CriticalEffect-LegUpperActuatorDestroyed-{location}"]
+                },
+		"TRGBColor" : { "Color" : "#DEFF00" },
+		"ComponentExplosion": {
+                    "StabilityDamage": 10
+                }
+            },
+            "BaseLimits" : [
+		{ "Location" : "LeftLeg", "Min" : 1, "Max" : 1 },
+		{ "Location" : "RightLeg", "Min" : 1, "Max" : 1 }
+            ]            
+        },
 ```
