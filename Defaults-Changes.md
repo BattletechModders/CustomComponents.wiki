@@ -79,6 +79,45 @@ This ChassiDef custom allow set multicategory defaults for Mech. It not affect s
 
 ## Examples
 ### New Defaults
+<details>
+<summary>Category settings</summary>
+```
+{
+			"Name" : "TestCategory1",
+			"DisplayName" : "First Test Category",
+			"AutoReplace" : true,
+			"AddCategoryToDescription" : true,
+			"AllowMixTags" : true,
+			"AllowMaxOverflow" : false,
+			"BaseLimits" : [
+				{ "Location" : "RightTorso", "Min" : 2, "Max" : 2 },
+				{ "Location" : "LeftTorso", "Min" : 2, "Max" : 2 }
+			],
+			"DefaultCustoms" : {
+				"Sorter" : 0,
+				"AllowedLocations" : { "Tag" : "TestCategory1" }		
+			},
+			"UnitLimits" : [
+				{
+					"UnitType" : "LightMech",
+					"Limits" : [
+						{ "Location" : "RightTorso", "Min" : 1, "Max" : 1 },
+						{ "Location" : "LeftTorso", "Min" : 1, "Max" : 1 },
+						{ "Location" : "CenterTorso", "Min" : 1, "Max" : 1 }
+					]
+				},
+				{
+					"UnitType" : "AssaultMech",
+					"Limits" : [
+						{ "Location" : "RightTorso", "Min" : 3, "Max" : 3 },
+						{ "Location" : "LeftTorso", "Min" : 3, "Max" : 3 }
+					]
+				}
+			]
+		}
+```
+</details>
+
 ### Converting to new Defaults
 ### Weapon Defaults
 ### Multi Defaults
