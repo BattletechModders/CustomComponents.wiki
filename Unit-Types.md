@@ -5,6 +5,7 @@ Each mech can have set of unit types based on their tag, for example `[Mech, Ass
 ```
 "BaseLimits" : ..
 "UnitLimits" : [
+  { "UnitType" : "Quad", "Limits" : .. }
   { "UnitType" : "ClanMech", "Limits" : .. }
   { "UnitType" : "OmniMech", "Limits" : .. }
 ]
