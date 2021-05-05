@@ -1,3 +1,14 @@
+- [Defaults](#defaults)
+  * [Main Changes](#main-changes)
+  * [Default apply order](#default-apply-order)
+  * [Defaults Declarations](#defaults-declarations)
+  * [ChassisDefaults](#chassisdefaults)
+  * [MultiCategoryDefaults](#multicategorydefaults)
+  * [Examples](#examples)
+    + [New Defaults](#new-defaults)
+    + [Converting to new Defaults](#converting-to-new-defaults)
+    + [Weapon Defaults](#weapon-defaults)
+    + [Multi Defaults](#multi-defaults)
 
 # Defaults
 Defaults is special component, that preinstalled on mech and cannot be removed but in difference from FixedComponents in vanila it can be replaced with same category modules. Also can be used as sort of placehoder for component or for some other utilitary needs. For example [[Linked]] customcomponent use defaults as own parts in other locations. Default components cannot be removed, installed directly, or obtained from salvage/shop/mech disassemble. Also they autorepaired for free(but cost of this repair can be part of repair main components). 
