@@ -43,19 +43,27 @@ Add components to it
 
 [[Unit Types]]
 
-[[Categories and Defaults| Categories and Defaults changes]]
+[[Categories changes]]
+
+[[Defaults Changes]]
 
 ### For Json only modding
 
 [[Predefined Components | Predefined Components 2]]
 
+[[AllowedLocations]]
+
 [[Hardpoints]]
 
-[[Categories and Defaults]]
+[[Categories 2.0]]
+
+[[Defaults 2.0]]
 
 ### For Dll modding
 [[Adding and handling own Components|Dll modding 2]]
 
 [[Interfaces|Interfaces 2]]
+
+[[Validators]]
 
 [[InventoryOperations]]
