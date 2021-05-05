@@ -1,5 +1,19 @@
 Categories and Defaults handling changed alot in v2.0. There are "shortlist" of changes to adapt old category and defaults files
 
+- [Category Custom](#category-custom)
+- [Category Descriptor](#category-descriptor)
+  * [Changes](#changes)
+  * [Limit Build Order](#limit-build-order)
+  * [Descriptor Declaration](#descriptor-declaration)
+    + [Main Settings](#main-settings)
+    + [Limits](#limits)
+    + [Error Messages.](#error-messages)
+  * [Example for Leg Actuator](#example-for-leg-actuator)
+  * [Example of Conversation from old](#example-of-conversation-from-old)
+    + [Armor](#armor)
+    + [LegUpperActuator](#legupperactuator)
+- [ChassisCategory custom](#chassiscategory-custom)
+
 # Category Custom
 * Have one new parameter - "Weight" (default 1) which can be used to override "size" of item in category (for example if category accept 3 items in location it can be three items with Weight=1 or one item with Weight=3 or combination of two items with Weight=2 and Weight=1
 * Parameter "Tag" have default value `"*"` which ignored in AllowMixTags=false categories(i.e. such category will Accept "Tag1" and `"*"` or "Tag2" and `"*"` combinations but not "Tag1" and "Tag2")
@@ -35,11 +49,16 @@ For example set of limits that allow max 3 items in torso, but not more then 1 i
 { "Location" : "LeftTorso", "Max" : 1 }
 ```
 **NOTE:** this not limit items in other locations, so for example you can install any ammount of this items in leg or arm. This should be limited by "AllowedLocations" : "Torso" on component json; 
+## Limit Build Order
+Mech can have only one limits set per category. Limits will be choose in order:
+1. From ChassisCategory custom if present
+2. From Category UnitLimits if mech have any UnitType from it
+3. From BaseLimits
 
 ## Descriptor Declaration
 ### Main Settings
 * `string Name` - Name of category used in json as CategoryID or Category
-* `string displayName = ""` - Display name of category used in game messages, if empty Name will be used
+* `string DisplayName = ""` - Display name of category used in game messages, if empty Name will be used
 * `bool AllowMaxOverflow = false` - Allow put items in mechlab that overflow Max limit for category, still give validation error and should be fixed before accept changes
 * `bool AllowMinOverflow = true` - Same for Min limit
 * `bool AllowMixTags = true` - if set to false category items with different tags (except `*`) will invalidate mech 
@@ -93,8 +112,7 @@ if null - message from Settings.Message will be used. to details check [[Error M
 		}
 ```
 ## Example of Conversation from old
-### engine core
-Armor
+### Armor
 ```json
 old 
         {
@@ -118,7 +136,7 @@ old
 new 
         {
             "Name" : "Armor",
-            "displayName" : "Armor",
+            "DisplayName" : "Armor",
             "DefaultCustoms" : {
                 "InventorySorter" : "CzOrder0",
                 "Color" : "ArmorDamaged",
@@ -129,7 +147,7 @@ new
             ]
         },
 ```
-LegUpperActuator
+### LegUpperActuator
 ```json
 old
          {
@@ -157,7 +175,7 @@ old
 new
          {
             "Name" : "LegUpperActuator",
-            "displayName" : "Upper Leg Actuator",
+            "DisplayName" : "Upper Leg Actuator",
             "DefaultCustoms" : {
                 "InventorySorter" :  "ActuatorLeg1",
                 "Sorter" : 1,
@@ -175,3 +193,24 @@ new
             ]            
         },
 ```
+# ChassisCategory custom
+Allow to define limits per mech.
+```
+"Custom" : {
+		"ChassisCategory" : [
+			{
+				"Category" : "SomeCategory1",
+				"Limits" : [{ "Location" : "RightTorso", "Min" : 1 }]
+			},
+                        { 
+				"Category" : "SomeCategory2",
+				"Limits" : [{ "Location" : "All", "Max" : 0 }]
+                        },
+                        { 
+				"Category" : "SomeCategory3",
+				"Limits" : null,
+                        }
+		]
+}
+```
+set minimum 1 of SomeCategory1 in right torso, disallow SomeCategory2 for mech and remove all limits for SomeCategory3
