@@ -34,3 +34,24 @@ Add components to it
 [[Interfaces]]
 
 [[Drop item process]]
+
+### 2.0
+
+### Changes from 1.0
+
+[[Value and List Components]]
+
+### For Json only modding
+
+[[Predefined Components]]
+
+[[Hardpoints]]
+
+[[Categories and Defaults]]
+
+### For Dll modding
+[[Adding and handling own Components|Dll modding]]
+
+[[Interfaces]]
+
+[[Drop item process]]
