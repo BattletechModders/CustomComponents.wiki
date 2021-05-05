@@ -10,7 +10,7 @@ Each mech can have set of unit types based on their tag, for example `[Mech, Ass
   { "UnitType" : "OmniMech", "Limits" : .. }
 ]
 ```
-feature fist through this list searching for first appearance of UnitType (in top example it will be ClanMech) and use it. if not found - it will use BaseLimits. 
+feature fist through this list searching for first appearance of UnitType (in given example it will be ClanMech) and use it. if not found - it will use BaseLimits. 
 
 # Declare UnitType 
 
