@@ -81,7 +81,8 @@ This ChassiDef custom allow set multicategory defaults for Mech. It not affect s
 ### New Defaults
 <details>
 <summary>Category settings</summary>
-```
+
+```json
 {
 			"Name" : "TestCategory1",
 			"DisplayName" : "First Test Category",
@@ -115,6 +116,61 @@ This ChassiDef custom allow set multicategory defaults for Mech. It not affect s
 				}
 			]
 		}
+```
+</details>
+This settings set limits to
+* 3 items in LT, RT for Assault Mech
+* 1 items in LT, RT, CT for light mech
+* 2 items in LT, RT for all other mech
+<details>
+<summary>Defaults settings</summary>
+
+```json
+{
+			"CategoryID" : "TestCategory1",
+			"Defaults" : [
+				{ "Location" : "RightTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },
+				{ "Location" : "RightTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },
+				{ "Location" : "RightTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },
+				{ "Location" : "LeftTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },				
+				{ "Location" : "LeftTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },				
+				{ "Location" : "LeftTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },				
+			],
+			"UnitTypes" : [
+				{
+					"UnitType" : "LightMech",
+					"Defaults" : [
+						{ "Location" : "RightTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },
+						{ "Location" : "CenterTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },
+						{ "Location" : "LeftTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },				
+					],
+					
+					
+				}
+			]
+		},
+```
+</detils>
+This define 
+* 1 TestGear_Default_1slot in CT,RT,LT for light mech
+* 3 TestGear_Default_1slot in RT,LT for all other mech
+Cose medium/heavy Mech have only 2 avaliable slots in each sidetorso for defaults - they receive only first 2 of this defaults in each of torso parts. while Assault will get all 3 of them. Actually Light mech dont need independent record too his "unique" ct slot can be placed in main list too, but will used only if mech able to equip it, i.e. only on LighMech
+<details>
+<summary>another variant for same category</summary>
+
+```json
+{
+			"CategoryID" : "TestCategory1",
+			"Defaults" : [
+				{ "Location" : "RightTorso", "DefID" : "TestGear_Default_3slot", "Type" : "Upgrade" },
+				{ "Location" : "RightTorso", "DefID" : "TestGear_Default_2slot", "Type" : "Upgrade" },
+				{ "Location" : "RightTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },
+				{ "Location" : "LeftTorso", "DefID" : "TestGear_Default_3slot", "Type" : "Upgrade" },				
+				{ "Location" : "LeftTorso", "DefID" : "TestGear_Default_2slot", "Type" : "Upgrade" },				
+				{ "Location" : "LeftTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },				
+				{ "Location" : "CenterTorso", "DefID" : "TestGear_Default_1slot", "Type" : "Upgrade" },				
+			]
+		},
 ```
 </details>
 
