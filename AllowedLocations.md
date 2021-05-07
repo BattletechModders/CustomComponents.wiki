@@ -23,7 +23,7 @@ for example.
 
 ## AllowedLocations custom
 
-This component custom link component to definition above. If no declaraion exists - that will be error message in log and component fallback to "All" & Def.AllowedLocations
+This component custom link component to definition above. If no declaraion exists - that will be error message in log and component fallback to Def.AllowedLocations
 
 ```json
 "Custom" : {
