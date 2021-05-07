@@ -3,6 +3,7 @@ Categories and Defaults handling changed alot in v2.0. There are "shortlist" of 
 - [Category Custom](#category-custom)
 - [Category Descriptor](#category-descriptor)
   * [Changes](#changes)
+  * [Limit Declaration](#limit-declaration)
   * [Limit Build Order](#limit-build-order)
   * [Descriptor Declaration](#descriptor-declaration)
     + [Main Settings](#main-settings)
@@ -29,11 +30,13 @@ so all variants of category custom will look like
 
 # Category Descriptor
 ## Changes
+
 Two main changes
 * MaxEqiped/MinEquiped/MaxEquipedPerLocation replaced with new flex Limits. 
 * Limits can be defined for unit type via CCCategory custom ressource for UnitType or ChassisCategory custom for single mech, this allow use of different limits for units(for example normal mech have 2 leg actuators in legs, quad 4 in legs and arms and vehicle should have any leg actuator at all, but have own separete categories like tracks, wheels or rotor that not present on mech)
 
 ##Limit Declaration
+
 Default Values(which basicly dont limit anything):
 ```{ "Location" : "All", "Min" : 0, "Max" : -1 }```
 To forbid item category on mech this can be used:
@@ -49,7 +52,9 @@ For example set of limits that allow max 3 items in torso, but not more then 1 i
 { "Location" : "LeftTorso", "Max" : 1 }
 ```
 **NOTE:** this not limit items in other locations, so for example you can install any ammount of this items in leg or arm. This should be limited by "AllowedLocations" : "Torso" on component json; 
+
 ## Limit Build Order
+
 Mech can have only one limits set per category. Limits will be choose in order:
 1. From ChassisCategory custom if present
 2. From Category UnitLimits if mech have any UnitType from it
@@ -57,6 +62,7 @@ Mech can have only one limits set per category. Limits will be choose in order:
 
 ## Descriptor Declaration
 ### Main Settings
+
 * `string Name` - Name of category used in json as CategoryID or Category
 * `string DisplayName = ""` - Display name of category used in game messages, if empty Name will be used
 * `bool AllowMaxOverflow = false` - Allow put items in mechlab that overflow Max limit for category, still give validation error and should be fixed before accept changes
