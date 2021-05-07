@@ -64,6 +64,8 @@ Add components to it
 
 [[Interfaces|Interfaces 2]]
 
+[[AllowedLocations]]
+
 [[Validators]]
 
 [[InventoryOperations]]
