@@ -9,7 +9,7 @@ for example.
 
 ## AllowedLocation tag declarations
 
-```json
+```json5
 {
   "Tag" : "LegActuator",
   "Default" : "Legs", // Default redefine for units not fall to any defined unit type
