@@ -520,6 +520,7 @@ For categories we use two set of categories - one will define visuals and stats(
   {
     "Name" : "ArmLowerOmni_Left",
     "AddCategoryToDescription" : false, 
+    "ReplaceDefaultsFirst" : false,
     "BaseLimits" : [
       { "Location" : "LeftArm", "Max" : 0, "Min" : 0 }  
     ],
@@ -537,6 +538,7 @@ For categories we use two set of categories - one will define visuals and stats(
   {
     "Name" : "ArmLowerOmni_Right",
     "AddCategoryToDescription" : false, 
+    "ReplaceDefaultsFirst" : false,
     "BaseLimits" : [
       { "Location" : "RightArm", "Max" : 0, "Min" : 0 }  
     ],
@@ -554,6 +556,7 @@ For categories we use two set of categories - one will define visuals and stats(
   {
     "Name" : "ArmHandOmni_Left",
     "AddCategoryToDescription" : false, 
+    "ReplaceDefaultsFirst" : false,
     "BaseLimits" : [
       { "Location" : "LeftArm", "Max" : 0, "Min" : 0 }  
     ],
@@ -575,6 +578,7 @@ For categories we use two set of categories - one will define visuals and stats(
   {
     "Name" : "ArmHandOmni_Right",
     "AddCategoryToDescription" : false, 
+    "ReplaceDefaultsFirst" : false,
     "BaseLimits" : [
       { "Location" : "RightArm", "Max" : 0, "Min" : 0 }  
     ],
@@ -591,9 +595,13 @@ For categories we use two set of categories - one will define visuals and stats(
         "UnitType" : "Omnimech",
         "Limits" : [ { "Location" : "RightArm", "Min" : 0, "Max" : 1 } ]
       }  
-	]
+    ]
   }
 ]
 ```
 </details>
+
+With this you need to define defaults for this "second set" categories. On component itself you can use only "first set" categories.
+Omni actuators have `"ReplaceDefaultsFirst" : false` and "Min" : 0 - so if default defined it will be used. 
+
 
