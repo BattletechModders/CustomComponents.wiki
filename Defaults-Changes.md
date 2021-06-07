@@ -320,6 +320,9 @@ Now we implement ArmActuators in RT way, so rules
 
 for first rule we can use simple categories and defaults
 
+<details>
+  <summary>Json</summary>
+
 ```json
 [
   {
@@ -358,3 +361,70 @@ for first rule we can use simple categories and defaults
   } 
 ]
 ```
+
+<details>
+
+For lower and upper we use unit types. by default mech allow to have full arm actuators. so we need 8 additional unit types
+```
+ArmLimitLeft_Lower, ArmLimitRight_Lower, ArmLimitLeft_Upper, ArmLimitRight_Upper
+ArmLimitLeftOmni_Lower, ArmLimitRightOmni_Lower, ArmLimitLeftOmni_Upper, ArmLimitRightOmni_Upper
+```
+we can add this unit types on mech using "UnitTypeAdd" custom Like
+```
+"UnitTypeAdd" : ["ArmLimitLeft_Lower", ArmLimitRight_Upper]
+"UnitTypeAdd" : ["ArmLimitRightOmni_Lower", "ArmLimitLeftOmni_Lower"]
+```
+
+For categories we use two set of categories - one will define visuals and stats(like crit effects) second - limits for each arm
+
+<details>
+  <summary>First Set</summary>
+
+```json
+[
+  {
+    "Name" : "ArmLower",
+    "DisplayName" : "Lower arm actuator",
+    "DefaultCustoms" : [
+      "Category" : [
+        { "CategoryID" : "ArmLower_Left" }, 
+        { "CategoryID" : "ArmLower_Right" }, 
+      ]
+    ]
+  }, 
+  {
+    "Name" : "ArmHand",
+    "DisplayName" : "Hand actuator",
+    "DefaultCustoms" : [
+      "Category" : [
+        { "CategoryID" : "ArmHand_Left" }, 
+        { "CategoryID" : "ArmHand_Right" }, 
+      ]
+    ]    
+  }, 
+  {
+    "Name" : "ArmLowerOmni",
+    "DisplayName" : "Lower arm OmniPod",
+    "DefaultCustoms" : [
+      "Category" : [
+        { "CategoryID" : "ArmLowerOmni_Left" }, 
+        { "CategoryID" : "ArmLowerOmni_Right" }, 
+      ]
+    ]
+  }, 
+  {
+    "Name" : "ArmHandOmni",
+    "DisplayName" : "Hand OmniPod",
+    "DefaultCustoms" : [
+      "Category" : [
+        { "CategoryID" : "ArmHandOmni_Left" }, 
+        { "CategoryID" : "ArmHandOmni_Right" }, 
+      ]
+    ]    
+  }
+]
+```
+</details>
+
+
+
