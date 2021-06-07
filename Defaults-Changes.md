@@ -257,6 +257,65 @@ at last defaults file for armor where lam have priority over clan
 And if you need separate armor for clan lam - you can insert ClanLandAirMech record before LandAirMech
 
 ### Single Mech Defaults
+
+By using mech based category limits and defaults possible to made defaults that used only by this mech, while other can use it free. For example prototype ECM equipment on Raven RVN-X1
+
+category declaraion for ECM - max 1 in any location
+
+```json
+{
+  "Name" : "ECM",
+  "BaseLimits" : [ { "Location" : "All", "Max" : 1 } ],
+}
+```
+
+Custom block in chassis def that override min value and set gear_ecm_prototype as default
+
+```json
+"Custom" : {
+  "ChassisCategory" : 
+    {
+	"Category" : "ECM",
+	"Limits" : [{ "Location" : "All", "Min" : 1, "Max" : 1 }]
+    },
+  "ChassisDefaults" : {
+    "Category" : "ECM",
+    "Defaults" : [ { "Location" : "RightTorso", "DefID" : "gear_ecm_prototype", "Type" : "Upgrade" } ]
+  }
+}
+```
+
 ### Multi Defaults
+
+leg actuator in one piece(mech should have all single category actuators in case partialy replay this. they can be defined "normal" way in defaults or chassis defaults)
+
+```json
+"Custom" : {
+		"MultiDefaults" : [
+			{
+				"Location" : "LeftLeg",
+				"DefID" : "gear_legactuator_single",
+				"ComponentType" : "Upgrafe",
+				"Categories" : [ "LegActuatorUpper", "LegActuatorLower", "LegActuatorHip", "LegActuatorFoot" ]
+			},
+			{
+				"Location" : "RightLeg",
+				"DefID" : "gear_legactuator_single",
+				"ComponentType" : "Upgrafe",
+				"Categories" : [ "LegActuatorUpper", "LegActuatorLower", "LegActuatorHip", "LegActuatorFoot" ]
+			},
+                        ...
+		]
+},
+```
+
 ### Arm Actuators
+
+Now we implement ArmActuators in RT way, so rules
+
+- Each Mech should have at least shoulder and upper actuator in each hand
+- Each Mech can have optional Hand/Lower actuator based on chassis limits
+- For omni mech Lower/Hand is optional module of OmniPodLower/OmniPodHand category
+- For non omni mech Lower/Hand always should exists if chassis allow it 
+
 
