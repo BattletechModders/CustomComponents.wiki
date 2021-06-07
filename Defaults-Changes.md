@@ -318,4 +318,43 @@ Now we implement ArmActuators in RT way, so rules
 - For omni mech Lower/Hand is optional module of OmniPodLower/OmniPodHand category
 - For non omni mech Lower/Hand always should exists if chassis allow it 
 
+for first rule we can use simple categories and defaults
 
+```json
+[
+  {
+    "Name" : "ArmShoulder",
+    "DisplayName" : "Shoulder actuator",
+    "BaseLimits" : [
+      { "Location" : "LeftArm", "Max" : 1, "Min" : 1 }
+      { "Location" : "RightArm", "Max" : 1, "Min" : 1 }  
+    ]
+  }, 
+  {
+    "Name" : "ArmUpper",
+    "DisplayName" : "Upper arm actuator",
+    "BaseLimits" : [
+      { "Location" : "LeftArm", "Max" : 1, "Min" : 1 }
+      { "Location" : "RightArm", "Max" : 1, "Min" : 1 }  
+    ]
+  } 
+]
+```
+```json
+[
+  {
+    "CategoryID" : "ArmShoulder",
+    "Defaults" : [
+      { "Location" : "LeftArm", "DefID" : "gear_arm_shoulder", "Type" : "Upgrade" }
+      { "Location" : "RightArm", "DefID" : "gear_arm_shoulder", "Type" : "Upgrade"}  
+    ]
+  }, 
+  {
+    "CategoryID" : "ArmUpper",
+    "Defaults" : [
+      { "Location" : "LeftArm", "DefID" : "gear_arm_upper", "Type" : "Upgrade" }
+      { "Location" : "RightArm", "DefID" : "gear_arm_upper", "Type" : "Upgrade"}  
+    ]
+  } 
+]
+```
