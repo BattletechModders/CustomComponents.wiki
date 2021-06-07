@@ -426,7 +426,7 @@ For categories we use two set of categories - one will define visuals and stats(
 </details>
 
 <details>
-  <summary>Second Set</summary>
+  <summary>Second set for non Omni</summary>
 
 ```json
 [
