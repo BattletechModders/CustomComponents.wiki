@@ -361,8 +361,7 @@ for first rule we can use simple categories and defaults
   } 
 ]
 ```
-
-<details>
+</details>
 
 For lower and upper we use unit types. by default mech allow to have full arm actuators. so we need 8 additional unit types
 ```
@@ -385,45 +384,53 @@ For categories we use two set of categories - one will define visuals and stats(
   {
     "Name" : "ArmLower",
     "DisplayName" : "Lower arm actuator",
-    "DefaultCustoms" : [
+    "DefaultCustoms" : {
       "Category" : [
         { "CategoryID" : "ArmLower_Left" }, 
         { "CategoryID" : "ArmLower_Right" }, 
       ]
-    ]
+    }
   }, 
   {
     "Name" : "ArmHand",
     "DisplayName" : "Hand actuator",
-    "DefaultCustoms" : [
+    "DefaultCustoms" : {
       "Category" : [
         { "CategoryID" : "ArmHand_Left" }, 
         { "CategoryID" : "ArmHand_Right" }, 
       ]
-    ]    
+    }  
   }, 
   {
     "Name" : "ArmLowerOmni",
     "DisplayName" : "Lower arm OmniPod",
-    "DefaultCustoms" : [
+    "DefaultCustoms" : {
       "Category" : [
         { "CategoryID" : "ArmLowerOmni_Left" }, 
         { "CategoryID" : "ArmLowerOmni_Right" }, 
       ]
-    ]
+    }
   }, 
   {
     "Name" : "ArmHandOmni",
     "DisplayName" : "Hand OmniPod",
-    "DefaultCustoms" : [
+    "DefaultCustoms" : {
       "Category" : [
         { "CategoryID" : "ArmHandOmni_Left" }, 
         { "CategoryID" : "ArmHandOmni_Right" }, 
       ]
-    ]    
+    }    
   }
 ]
 ```
+</details>
+
+<details>
+  <summary>Second Set</summary>
+
+```json
+```
+
 </details>
 
 
