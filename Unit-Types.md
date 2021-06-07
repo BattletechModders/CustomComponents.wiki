@@ -14,10 +14,11 @@ feature fist through this list searching for first appearance of UnitType (in gi
 
 # Declare UnitType 
 
-Unit Types declared in CC mod.json in Settings.UnitTypes array
+Unit Types declared in Custom CCUnitTypes resourse file like this
 example: 
 ```
-		"UnitTypes" : [
+{
+	"Settings" : [
 			{	"Name" : "Mech", "RequiredTags" : [ "unit_mech" ]	},
 			{	"Name" : "LightMech", "RequiredTags" : [ "unit_mech", "unit_light" ]	},
 			{	"Name" : "MediumMech", "RequiredTags" : [ "unit_mech", "unit_medium" ]	},
@@ -25,7 +26,8 @@ example:
 			{	"Name" : "AssaultMech", "RequiredTags" : [ "unit_mech", "unit_assault" ]	},
 			{	"Name" : "IgnoreAutofix", "AnyTags" : [  "ignore_autofix", "noautofix", "fake_vehicle_chassis" ]	},
 			{	"Name" : "IgnoreValidate", "AnyTags" : [  "ignore_validate", "novalidate", "fake_vehicle_chassis" ]	},
-		]
+    ]
+}
 ```
 Parameters are 
 * `string Name` - Name of unit type which will be used 
