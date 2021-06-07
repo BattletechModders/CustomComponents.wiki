@@ -434,7 +434,7 @@ For categories we use two set of categories - one will define visuals and stats(
     "Name" : "ArmLower_Left",
     "AddCategoryToDescription" : false, 
     "BaseLimits" : [
-      { "Location" : "RightArm", "Max" : 1, "Min" : 1 }  
+      { "Location" : "LeftArm", "Max" : 1, "Min" : 1 }  
     ],
     "UnitLimits" : [
       {
@@ -468,7 +468,7 @@ For categories we use two set of categories - one will define visuals and stats(
     "Name" : "ArmHand_Left",
     "AddCategoryToDescription" : false, 
     "BaseLimits" : [
-      { "Location" : "RightArm", "Max" : 1, "Min" : 1 }  
+      { "Location" : "LeftArm", "Max" : 1, "Min" : 1 }  
     ],
     "UnitLimits" : [
       {
@@ -512,4 +512,88 @@ For categories we use two set of categories - one will define visuals and stats(
 </details>
 
 
+<details>
+  <summary>Second set for Omni</summary>
+
+```json
+[
+  {
+    "Name" : "ArmLowerOmni_Left",
+    "AddCategoryToDescription" : false, 
+    "BaseLimits" : [
+      { "Location" : "LeftArm", "Max" : 0, "Min" : 0 }  
+    ],
+    "UnitLimits" : [
+      {
+        "UnitType" : "ArmLimitLeftOmni_Upper",
+        "Limits" : [ { "Location" : "LeftArm", "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "Omnimech",
+        "Limits" : [ { "Location" : "LeftArm", "Min" : 0, "Max" : 1 } ]
+      }  
+	]
+  },
+  {
+    "Name" : "ArmLowerOmni_Right",
+    "AddCategoryToDescription" : false, 
+    "BaseLimits" : [
+      { "Location" : "RightArm", "Max" : 0, "Min" : 0 }  
+    ],
+    "UnitLimits" : [
+      {
+        "UnitType" : "ArmLimitRightOmni_Upper",
+        "Limits" : [ { "Location" : "RightArm", "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "Omnimech",
+        "Limits" : [ { "Location" : "RightArm", "Min" : 0, "Max" : 1 } ]
+      }  
+	]
+  },
+  {
+    "Name" : "ArmHandOmni_Left",
+    "AddCategoryToDescription" : false, 
+    "BaseLimits" : [
+      { "Location" : "LeftArm", "Max" : 0, "Min" : 0 }  
+    ],
+    "UnitLimits" : [
+      {
+        "UnitType" : "ArmLimitLeftOmni_Upper",
+        "Limits" : [ { "Location" : "LeftArm", "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "ArmLimitLeftOmni_Lower",
+        "Limits" : [ { "Location" : "LeftArm", "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "Omnimech",
+        "Limits" : [ { "Location" : "LeftArm", "Min" : 0, "Max" : 1 } ]
+      }  
+	]
+  },
+  {
+    "Name" : "ArmHandOmni_Right",
+    "AddCategoryToDescription" : false, 
+    "BaseLimits" : [
+      { "Location" : "RightArm", "Max" : 0, "Min" : 0 }  
+    ],
+    "UnitLimits" : [
+      {
+        "UnitType" : "ArmLimitRightOmni_Upper",
+        "Limits" : [ { "Location" : "RightArm", "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "ArmLimitRightOmni_Lower",
+        "Limits" : [ { "Location" : "RightArm", "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "Omnimech",
+        "Limits" : [ { "Location" : "RightArm", "Min" : 0, "Max" : 1 } ]
+      }  
+	]
+  }
+]
+```
+</details>
 
