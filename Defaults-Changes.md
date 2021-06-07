@@ -7,8 +7,9 @@
   * [Examples](#examples)
     + [New Defaults](#new-defaults)
     + [Converting to new Defaults](#converting-to-new-defaults)
-    + [Weapon Defaults](#weapon-defaults)
+    + [Single Mech defaults](#single-mech-defaults)
     + [Multi Defaults](#multi-defaults)
+    + [Arm actuators](#arm-actuators)
 
 # Defaults
 Defaults is special component, that preinstalled on mech and cannot be removed but in difference from FixedComponents in vanila it can be replaced with same category modules. Also can be used as sort of placehoder for component or for some other utilitary needs. For example [[Linked]] customcomponent use defaults as own parts in other locations. Default components cannot be removed, installed directly, or obtained from salvage/shop/mech disassemble. Also they autorepaired for free(but cost of this repair can be part of repair main components). 
@@ -255,5 +256,7 @@ at last defaults file for armor where lam have priority over clan
 
 And if you need separate armor for clan lam - you can insert ClanLandAirMech record before LandAirMech
 
-### Weapon Defaults
+### Single Mech Defaults
 ### Multi Defaults
+### Arm Actuators
+
