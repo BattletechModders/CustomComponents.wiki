@@ -429,6 +429,84 @@ For categories we use two set of categories - one will define visuals and stats(
   <summary>Second Set</summary>
 
 ```json
+[
+  {
+    "Name" : "ArmLower_Left",
+    "AddCategoryToDescription" : false, 
+    "BaseLimits" : [
+      { "Location" : "RightArm", "Max" : 1, "Min" : 1 }  
+    ],
+    "UnitLimits" : [
+      {
+        "UnitType" : "Omnimech",
+        "Limits" : [ { "Location" : "LeftArm", "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "ArmLimitLeft_Upper",
+        "Limits" : [ { "Location" : "LeftArm", "Max" : 0 } ]
+      }
+    ]
+  },
+  {
+    "Name" : "ArmLower_Right",
+    "AddCategoryToDescription" : false, 
+    "BaseLimits" : [
+      { "Location" : "RightArm", "Max" : 1, "Min" : 1 }  
+    ],
+    "UnitLimits" : [
+      {
+        "UnitType" : "Omnimech",
+        "Limits" : [ { "Location" : "RightArm", "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "ArmLimitRight_Upper",
+        "Limits" : [ { "Location" : "RightArm",  "Max" : 0 } ]
+      }
+    ]
+  },
+  {
+    "Name" : "ArmHand_Left",
+    "AddCategoryToDescription" : false, 
+    "BaseLimits" : [
+      { "Location" : "RightArm", "Max" : 1, "Min" : 1 }  
+    ],
+    "UnitLimits" : [
+      {
+        "UnitType" : "Omnimech",
+        "Limits" : [ { "Location" : "LeftArm", "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "ArmLimitLeft_Lower",
+        "Limits" : [ { "Location" : "LeftArm", "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "ArmLimitLeft_Upper",
+        "Limits" : [ { "Location" : "LeftArm", "Max" : 0 } ]
+      }
+    ]
+  },
+  {
+    "Name" : "ArmHand_Right",
+    "AddCategoryToDescription" : false, 
+    "BaseLimits" : [
+      { "Location" : "RightArm", "Max" : 1, "Min" : 1 }  
+    ],
+    "UnitLimits" : [
+      {
+        "UnitType" : "Omnimech",
+        "Limits" : [ { "Location" : "RightArm", "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "ArmLimitRight_Upper",
+        "Limits" : [ { "Location" : "RightArm",  "Max" : 0 } ]
+      },
+      {
+        "UnitType" : "ArmLimitRight_Lower",
+        "Limits" : [ { "Location" : "RightArm",  "Max" : 0 } ]
+      }
+    ]
+  },
+]
 ```
 
 </details>
