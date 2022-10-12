@@ -275,11 +275,11 @@ Custom block in chassis def that override min value and set gear_ecm_prototype a
 "Custom" : {
   "ChassisCategory" : 
     {
-	"Category" : "ECM",
+	"CategoryID" : "ECM",
 	"Limits" : [{ "Location" : "All", "Min" : 1, "Max" : 1 }]
     },
   "ChassisDefaults" : {
-    "Category" : "ECM",
+    "CategoryID" : "ECM",
     "Defaults" : [ { "Location" : "RightTorso", "DefID" : "gear_ecm_prototype", "Type" : "Upgrade" } ]
   }
 }
